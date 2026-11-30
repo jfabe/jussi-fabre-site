@@ -31,6 +31,16 @@
     });
   });
 
+  // diagrams: lines draw in, nodes pop in, loop keeps flowing
+  const vio = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      vio.unobserve(e.target);
+    });
+  }, { threshold: 0.35 });
+  document.querySelectorAll('.viz').forEach((v) => { v.classList.add('anim'); vio.observe(v); });
+
   function countUp(el) {
     const end = parseInt(el.dataset.count, 10);
     const t0 = performance.now(), dur = 1400;

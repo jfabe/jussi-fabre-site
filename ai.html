@@ -40,6 +40,31 @@
 
 <section class="hero" id="top">
   <div class="hero-grid" aria-hidden="true"></div>
+  <div class="lights" aria-hidden="true">
+    <!-- Archipelago light: squat tower on a granite skerry -->
+    <svg class="lh lh-fi" viewBox="0 0 160 130">
+      <defs><linearGradient id="bfi" gradientUnits="userSpaceOnUse" x1="81" y1="0" x2="460" y2="0"><stop offset="0" stop-color="#F3D28A" stop-opacity=".75"/><stop offset="1" stop-color="#F3D28A" stop-opacity="0"/></linearGradient></defs>
+      <polygon class="beam" points="81,39 460,13 460,65" fill="url(#bfi)"/>
+      <path d="M0 130 Q20 104 55 100 Q95 96 125 108 Q145 116 160 130 Z" fill="#173452"/>
+      <polygon points="68,102 94,102 90,50 72,50" fill="#1F4062" stroke="#2C5174"/>
+      <polygon points="70.8,64 91.2,64 90.7,73 71.3,73" fill="#7A3434"/>
+      <rect x="66" y="46" width="30" height="4" fill="#2C5174"/>
+      <rect class="lamp" x="74" y="32" width="14" height="14" fill="#F3D28A"/>
+      <polygon points="71,32 91,32 81,23" fill="#2C5174"/>
+    </svg>
+    <!-- Breton light: tall tower on a rocky point -->
+    <svg class="lh lh-bzh" viewBox="0 0 200 200">
+      <defs><linearGradient id="bbz" gradientUnits="userSpaceOnUse" x1="100" y1="0" x2="-320" y2="0"><stop offset="0" stop-color="#F3D28A" stop-opacity=".75"/><stop offset="1" stop-color="#F3D28A" stop-opacity="0"/></linearGradient></defs>
+      <polygon class="beam" points="100,39 -320,9 -320,69" fill="url(#bbz)"/>
+      <path d="M0 200 L0 172 Q30 150 60 158 Q80 140 110 150 Q140 138 170 156 Q190 162 200 176 L200 200 Z" fill="#173452"/>
+      <polygon points="88,152 112,152 106,52 94,52" fill="#1F4062" stroke="#2C5174"/>
+      <polygon points="90.6,118 109.4,118 108.2,98 91.8,98" fill="#33597E"/>
+      <polygon points="92.6,82 107.4,82 106.7,66 93.3,66" fill="#33597E"/>
+      <rect x="87" y="47" width="26" height="5" fill="#2C5174"/>
+      <rect class="lamp" x="93" y="30" width="14" height="17" fill="#F3D28A"/>
+      <path d="M90 30 Q100 16 110 30 Z" fill="#2C5174"/>
+    </svg>
+  </div>
   <div class="wrap">
     <div class="eyebrow">Agentic AI · OT Security · Maritime</div>
     <h1>Security standards,<br>applied to AI agents</h1>
@@ -57,6 +82,7 @@
       <a class="btn btn-primary" href="mailto:jussi.fabre@protonmail.com?subject=Demo%20request%20%E2%80%94%20Conduit%20%2F%20Fathom">Request a demo</a>
       <a class="btn btn-ghost" href="#conduit">Conduit ↓</a>
       <a class="btn btn-ghost" href="#fathom">Fathom ↓</a>
+      <a class="btn btn-ghost" href="#case">Case study ↓</a>
       <a class="btn btn-ghost" href="#datacentres">Data centres ↓</a>
     </div>
   </div>
@@ -78,7 +104,55 @@
         is the architecture and the rules around AI, the part where industrial AI projects
         succeed or fail.</p>
     </div>
-    <div class="about-flags">
+    <div class="viz wide-only">
+      <svg viewBox="0 0 920 380" role="img" aria-label="Map of this page: AI security at the centre, linked to agentic AI governance, maritime readiness, OSINT review, AI security testing and data centres">
+        <g fill="none" stroke="#B9C4C0" stroke-width="1.3">
+          <path class="mm-line" pathLength="1" style="--d:0.25s" d="M360 190 C305 190 305 95 250 95"/>
+          <path class="mm-line" pathLength="1" style="--d:0.33s" d="M360 190 C305 190 305 285 250 285"/>
+          <path class="mm-line" pathLength="1" style="--d:0.41s" d="M560 190 C615 190 615 50 670 50"/>
+          <path class="mm-line" pathLength="1" style="--d:0.49s" d="M560 190 L670 190"/>
+          <path class="mm-line" pathLength="1" style="--d:0.57s" d="M560 190 C615 190 615 330 670 330"/>
+        </g>
+        <g class="pop" style="--d:0s"><rect x="360" y="160" width="200" height="60" fill="#163350"/>
+        <text x="460" y="186" text-anchor="middle" font-family="Fraunces, serif" font-size="18" font-weight="600" fill="#fff">AI security</text>
+        <text x="460" y="206" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing=".08em" fill="#B4A6E6">ARCHITECTURE · TESTING</text></g>
+
+        <g font-family="IBM Plex Mono, monospace" font-size="10">
+          <a href="#conduit" class="pop" style="--d:0.55s">
+            <rect class="node" x="10" y="58" width="240" height="74" fill="#FBFCFB" stroke="#D7DEDB"/>
+            <text x="26" y="80" fill="#2E8B9E" letter-spacing=".08em">PROTOTYPE · CYBER</text>
+            <text x="26" y="102" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="#163350">Agentic AI governance</text>
+            <text x="26" y="121" fill="#55666B">IEC 62443 zones · policy gateway</text>
+          </a>
+          <a href="#fathom" class="pop" style="--d:0.65s">
+            <rect class="node" x="10" y="248" width="240" height="74" fill="#FBFCFB" stroke="#D7DEDB"/>
+            <text x="26" y="270" fill="#B0813A" letter-spacing=".08em">PROTOTYPE · SEA</text>
+            <text x="26" y="292" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="#163350">Onboard AI readiness</text>
+            <text x="26" y="311" fill="#55666B">Five domains · radar · brief</text>
+          </a>
+          <a href="#case" class="pop" style="--d:0.75s">
+            <rect class="node" x="670" y="13" width="240" height="74" fill="#FBFCFB" stroke="#D7DEDB"/>
+            <text x="686" y="35" fill="#6E5BB0" letter-spacing=".08em">ENGAGEMENT</text>
+            <text x="686" y="57" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="#163350">OSINT tool review</text>
+            <text x="686" y="76" fill="#55666B">Provenance · audit · roadmap</text>
+          </a>
+          <a href="#ai-testing" class="pop" style="--d:0.85s">
+            <rect class="node" x="670" y="153" width="240" height="74" fill="#FBFCFB" stroke="#D7DEDB"/>
+            <text x="686" y="175" fill="#6E5BB0" letter-spacing=".08em">METHOD</text>
+            <text x="686" y="197" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="#163350">AI security testing</text>
+            <text x="686" y="216" fill="#55666B">Pipeline · scan · campaigns</text>
+          </a>
+          <a href="#datacentres" class="pop" style="--d:0.95s">
+            <rect class="node" x="670" y="293" width="240" height="74" fill="#FBFCFB" stroke="#D7DEDB"/>
+            <text x="686" y="315" fill="#55666B" letter-spacing=".08em">APPLIED</text>
+            <text x="686" y="337" font-family="Fraunces, serif" font-size="16" font-weight="600" fill="#163350">Data centres</text>
+            <text x="686" y="356" fill="#55666B">BMS/EPMS · NIS2 · contracts</text>
+          </a>
+        </g>
+      </svg>
+      <div class="cap">MAP OF THIS PAGE: select a branch to jump to it.</div>
+    </div>
+    <div class="about-flags narrow-only">
       <span class="flag">Agentic AI</span>
       <span class="flag">IEC 62443</span>
       <span class="flag">IACS UR E26</span>
@@ -206,6 +280,204 @@
   </div>
 </section>
 
+<!-- ============ CASE STUDY ============ -->
+<section class="alt" id="case">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Selected engagement · Independent review</div>
+        <h2>From prototype to decision support</h2>
+      </div>
+    </div>
+    <p class="dc-intro">A working OSINT analysis tool, built by a domain expert, had grown
+      feature by feature. The owner needed two answers: could demanding users and a funder rely on it, and what
+      would it take to get there? I reviewed it end to end, from the security model to the
+      business case.</p>
+
+    <div class="exp-grid">
+      <div class="exp-cell">
+        <div class="pattern">Security review</div>
+        <h3 class="dc">Starting from what the browser actually receives</h3>
+        <p class="body">Inspected network traffic and the data model from a standard user
+          account. The biggest risks sat in data exposure and access control, so they went
+          to the top of the roadmap ahead of any new feature.</p>
+      </div>
+      <div class="exp-cell">
+        <div class="pattern">Data provenance and auditability</div>
+        <h3 class="dc">Every value traceable</h3>
+        <p class="body">Designed a provenance model with source, check date, author and
+          verification status on each field, an append-only change history and
+          cryptographically signed exports. The owner shipped them in the next release.</p>
+      </div>
+      <div class="exp-cell">
+        <div class="pattern">AI-assisted delivery</div>
+        <h3 class="dc">Specifications an AI can build from</h3>
+        <p class="body">Wrote task specifications with acceptance criteria that the owner
+          could hand straight to an AI coding assistant. One rule held throughout: AI may
+          propose data, but only a person can mark it verified.</p>
+      </div>
+      <div class="exp-cell">
+        <div class="pattern">Product strategy and funding readiness</div>
+        <h3 class="dc">From feature list to fundable offer</h3>
+        <p class="body">Positioned the product against established commercial platforms and
+          showed where a small specialist can still win: verified, auditable data close to
+          its users. Mapped buyers and funding routes, wrote an investor-grade business
+          plan and sized a pilot offer to stay within public procurement thresholds.</p>
+      </div>
+    </div>
+
+    <div class="lifecycle">
+      <div class="eyebrow">Roadmap</div>
+      <h3 class="lc-title">Each phase ends at a gate a funder can check</h3>
+      <p class="lc-lead">New features come last. The order follows what a user or an
+        investor needs to see before trusting the tool.</p>
+      <div class="viz wide-only" style="margin-top:0">
+        <svg viewBox="0 0 920 210" role="img" aria-label="Roadmap in four phases, Secure, Stabilise, Prove and Productise, each ending at a gate">
+          <line x1="20" y1="110" x2="900" y2="110" stroke="#D7DEDB" stroke-width="2"/>
+          <g stroke="#6E5BB0" stroke-width="4">
+            <line class="draw" pathLength="1" style="--d:0.20s" x1="22" y1="110" x2="218" y2="110"/>
+            <line class="draw" pathLength="1" style="--d:0.65s" x1="242" y1="110" x2="438" y2="110"/>
+            <line class="draw" pathLength="1" style="--d:1.10s" x1="462" y1="110" x2="658" y2="110"/>
+            <line class="draw" pathLength="1" style="--d:1.55s" x1="682" y1="110" x2="878" y2="110"/>
+          </g>
+          <g fill="#163350">
+            <path class="pop" style="--d:0.60s" d="M230 101 L239 110 L230 119 L221 110 Z"/>
+            <path class="pop" style="--d:1.05s" d="M450 101 L459 110 L450 119 L441 110 Z"/>
+            <path class="pop" style="--d:1.50s" d="M670 101 L679 110 L670 119 L661 110 Z"/>
+            <path class="pop" style="--d:1.95s" d="M890 101 L899 110 L890 119 L881 110 Z"/>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#6E5BB0" letter-spacing=".1em">
+            <text x="22" y="24">01</text><text x="242" y="24">02</text><text x="462" y="24">03</text><text x="682" y="24">04</text>
+          </g>
+          <g font-family="Fraunces, serif" font-size="17" font-weight="600" fill="#163350">
+            <text x="22" y="46">Secure</text><text x="242" y="46">Stabilise</text><text x="462" y="46">Prove</text><text x="682" y="46">Productise</text>
+          </g>
+          <g font-family="Inter, sans-serif" font-size="12.5" fill="#3A4A50">
+            <text x="22" y="70">Backups, tested restore,</text><text x="22" y="87">least data to each reader</text>
+            <text x="242" y="70">Validation, formats, rules,</text><text x="242" y="87">verification workflow</text>
+            <text x="462" y="70">Analytics and a demo</text><text x="462" y="87">built on one real case</text>
+            <text x="682" y="70">EU hosting, MFA, roles,</text><text x="682" y="87">audit logging</text>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#163350" letter-spacing=".1em" text-anchor="end">
+            <text x="230" y="142">GATE</text><text x="450" y="142">GATE</text><text x="670" y="142">GATE</text><text x="890" y="142">GATE</text>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#55666B" text-anchor="end">
+            <text x="230" y="162">Restore succeeds,</text><text x="230" y="178">no internal data in transit</text>
+            <text x="450" y="162">Priority records verified,</text><text x="450" y="178">figures consistent</text>
+            <text x="670" y="162">Signed, sourced report</text><text x="670" y="178">on demand</text>
+            <text x="890" y="162">Customer signs off</text><text x="890" y="178">security requirements</text>
+          </g>
+        </svg>
+        <div class="cap">EACH PHASE ENDS AT A GATE: evidence decides when the next one starts.</div>
+      </div>
+      <div class="phases cols-4 narrow-only">
+        <div class="phase">
+          <h4>Secure</h4>
+          <p>Backups, a tested restore, and readers receive only the data their view needs.</p>
+          <span class="std">Gate: restore succeeds, no internal data in transit</span>
+        </div>
+        <div class="phase">
+          <h4>Stabilise</h4>
+          <p>Validation, consistent formats, documented rules and a verification workflow.</p>
+          <span class="std">Gate: priority records verified, figures consistent</span>
+        </div>
+        <div class="phase">
+          <h4>Prove</h4>
+          <p>Analytics and a demo built on one real case.</p>
+          <span class="std">Gate: a signed, sourced report on demand</span>
+        </div>
+        <div class="phase">
+          <h4>Productise</h4>
+          <p>EU hosting, MFA, roles, audit logging and the customer's security requirements.</p>
+          <span class="std">Gate: customer signs off security requirements</span>
+        </div>
+      </div>
+
+      <div class="role-box">
+        <div>
+          <div class="eyebrow">Outcome</div>
+          <h3>An honest read-out, and a path to funding</h3>
+        </div>
+        <p>A clear route from hobby prototype to an auditable decision-support product,
+          with a plain account of what had to be fixed before funding or operational use.</p>
+      </div>
+    </div>
+
+    <div class="about-flags">
+      <span class="flag">Security architecture</span>
+      <span class="flag">OSINT methodology</span>
+      <span class="flag">Data provenance</span>
+      <span class="flag">AI-assisted development</span>
+      <span class="flag">Product roadmap</span>
+      <span class="flag">Go-to-market</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AI SECURITY TESTING ============ -->
+<section id="ai-testing">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">AI security testing</div>
+        <h2>Agents get attacked like any other system, on purpose and before release</h2>
+      </div>
+    </div>
+    <div class="viz wide-only" style="margin-top:0">
+      <svg viewBox="0 0 960 205" role="img" aria-label="Test loop: every change runs through pipeline tests, an endpoint scan and multi-turn campaigns; findings are mapped to OWASP and MITRE ATLAS, and the loop re-runs on the next change">
+        <defs><marker id="tl" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#55666B"/></marker></defs>
+        <rect x="20" y="52" width="96" height="64" fill="#FBFCFB" stroke="#B9C4C0"/>
+        <text x="68" y="81" text-anchor="middle" font-family="Fraunces, serif" font-size="15" font-weight="600" fill="#163350">Change</text>
+        <text x="68" y="99" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#55666B">any update</text>
+        <g font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing=".08em" fill="#6E5BB0">
+          <text x="170" y="40">01 · BUILD PIPELINE</text><text x="390" y="40">02 · MODEL ENDPOINT</text><text x="610" y="40">03 · TOOLS &amp; PERMISSIONS</text>
+        </g>
+        <g fill="#fff" stroke="#6E5BB0" stroke-width="1.4">
+          <rect x="160" y="52" width="190" height="64"/><rect x="380" y="52" width="190" height="64"/><rect x="600" y="52" width="190" height="64"/>
+        </g>
+        <g font-family="Fraunces, serif" font-size="15" font-weight="600" fill="#163350" text-anchor="middle">
+          <text x="255" y="81">Regression tests</text><text x="475" y="81">Vulnerability scan</text><text x="695" y="81">Attack campaigns</text>
+        </g>
+        <g font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#55666B" text-anchor="middle">
+          <text x="255" y="99">adversarial suite, automated</text><text x="475" y="99">injection · leakage · jailbreak</text><text x="695" y="99">multi-turn, patient attacker</text>
+        </g>
+        <rect x="830" y="52" width="110" height="64" fill="#163350"/>
+        <text x="885" y="81" text-anchor="middle" font-family="Fraunces, serif" font-size="15" font-weight="600" fill="#fff">Findings</text>
+        <text x="885" y="99" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#B4A6E6">OWASP · ATLAS</text>
+        <g stroke="#55666B" stroke-width="1.3" fill="none" marker-end="url(#tl)">
+          <path class="draw" pathLength="1" style="--d:0.15s" d="M116 84 L158 84"/><path class="draw" pathLength="1" style="--d:0.50s" d="M350 84 L378 84"/><path class="draw" pathLength="1" style="--d:0.85s" d="M570 84 L598 84"/><path class="draw" pathLength="1" style="--d:1.20s" d="M790 84 L828 84"/>
+        </g>
+        <path class="flow" d="M885 116 L885 168 L68 168 L68 120" stroke="#6E5BB0" stroke-width="1.3" stroke-dasharray="4 4" fill="none" marker-end="url(#tl)"/>
+        <text x="476" y="192" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#55666B">re-runs on every change, before release</text>
+      </svg>
+      <div class="cap">TEST LOOP: nothing reaches production until the loop has run on it.</div>
+    </div>
+    <div class="exp-grid cols-3 narrow-only">
+      <div class="exp-cell">
+        <div class="pattern">In the build pipeline</div>
+        <h3 class="dc">Adversarial regression tests</h3>
+        <p class="body">An automated test suite re-runs on every change to a model, prompt
+          or policy, so nothing ships untested.</p>
+      </div>
+      <div class="exp-cell">
+        <div class="pattern">At the model endpoint</div>
+        <h3 class="dc">Broad vulnerability scan</h3>
+        <p class="body">Probes for prompt injection, data leakage and jailbreaks across a
+          wide set of known attack patterns.</p>
+      </div>
+      <div class="exp-cell">
+        <div class="pattern">Against tools and permissions</div>
+        <h3 class="dc">Multi-turn attack campaigns</h3>
+        <p class="body">Targets what the agent is allowed to do, where a single prompt misses
+          what a patient attacker finds.</p>
+      </div>
+    </div>
+    <p class="dc-intro" style="margin-top:26px">Findings are mapped to the OWASP Top 10 for
+      LLM Applications 2026, the OWASP Top 10 for Agentic Applications and MITRE ATLAS, so a
+      CISO reads them in familiar terms. Being applied to the
+      <a class="section-link" href="#conduit">Conduit</a> policy layer.</p>
+  </div>
+</section>
 
 <!-- ============ DATA CENTRES ============ -->
 <section class="alt" id="datacentres">
@@ -364,5 +636,6 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>

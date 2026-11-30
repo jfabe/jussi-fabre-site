@@ -317,7 +317,8 @@ body.page-ai .hero-grid{
 .lifecycle h3.lc-title{ font-size:clamp(21px,2.6vw,26px); color:var(--navy); font-weight:600; }
 .lifecycle p.lc-lead{ font-size:15px; line-height:1.65; color:#3A4A50; max-width:66ch; margin:10px 0 24px; }
 .phases{ display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--line); background:var(--line); gap:1px; counter-reset:ph; }
-@media(max-width:900px){ .phases{ grid-template-columns:1fr; } }
+.phases.cols-4{ grid-template-columns:repeat(4,1fr); }
+@media(max-width:900px){ .phases, .phases.cols-4{ grid-template-columns:1fr; } }
 .phase{ background:var(--paper); padding:20px 18px 22px; position:relative; }
 .phase::before{
   counter-increment:ph; content:"0" counter(ph);
@@ -720,3 +721,41 @@ section.bridge{
 .q-note{ font-size:13.5px; color:#A3412A; align-self:center; }
 .quote-form button.btn{ border:0; cursor:pointer; }
 @media(max-width:760px){ .q-grid,.q-fields{ grid-template-columns:1fr; } .quote-form{ padding:20px; } }
+
+/* ---- Diagrams: mind map, roadmap, test loop (ai.html) ---- */
+.viz{ background:#fff; border:1px solid var(--line); padding:26px 28px 18px; margin-top:30px; }
+.viz svg{ width:100%; height:auto; display:block; }
+.viz .cap{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted); margin-top:14px; letter-spacing:.03em; line-height:1.5; }
+.viz a .node{ transition:stroke .2s ease, fill .2s ease; }
+.viz a:hover .node, .viz a:focus .node{ stroke:var(--signal); fill:#F6F4FC; }
+.viz a:focus{ outline:none; }
+@media(max-width:760px){ .wide-only{ display:none !important; } }
+@media(min-width:761px){ .narrow-only{ display:none !important; } }
+/* diagram motion (only when JS adds .anim; reduced motion skips it in motion.js) */
+.viz.anim .mm-line, .viz.anim .draw{ stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset .9s var(--ease-out, ease-out) var(--d,0s); }
+.viz.anim.in .mm-line, .viz.anim.in .draw{ stroke-dashoffset:0; }
+.viz.anim .pop{ opacity:0; transform:translateY(6px); transform-box:fill-box; transform-origin:center; transition:opacity .6s ease var(--d,0s), transform .6s var(--ease-out, ease-out) var(--d,0s); }
+.viz.anim.in .pop{ opacity:1; transform:none; }
+.viz.anim.in .flow{ animation:vizflow 1s linear infinite; }
+@keyframes vizflow{ to{ stroke-dashoffset:-8; } }
+@media (prefers-reduced-motion: reduce){ .viz.anim .pop, .viz.anim .mm-line, .viz.anim .draw{ opacity:1; transform:none; stroke-dashoffset:0; transition:none; } .viz .flow{ animation:none; } }
+
+/* ---- Lighthouses: Finnish archipelago (left) and Breton coast (right) ---- */
+.lights{ position:absolute; inset:0; pointer-events:none; z-index:1; }
+.lh{ position:absolute; bottom:20px; overflow:visible; }
+.lh-fi{ left:4%; width:150px; height:122px; }
+.lh-bzh{ right:15%; width:170px; height:170px; }
+.lh .beam{ transform-box:view-box; opacity:.5; }
+.lh-fi .beam{ transform-origin:81px 39px; animation:lhsweep 7s ease-in-out infinite; }
+.lh-bzh .beam{ transform-origin:100px 39px; animation:lhsweep 10s ease-in-out infinite; animation-delay:-3s; }
+.lh .lamp{ filter:drop-shadow(0 0 6px #F3D28A); animation:lhglow 3.5s ease-in-out infinite; }
+@keyframes lhsweep{
+  0%{ transform:scaleX(1); opacity:.5; }
+  25%{ transform:scaleX(.04); opacity:.12; }
+  50%{ transform:scaleX(-1); opacity:.5; }
+  75%{ transform:scaleX(.04); opacity:.12; }
+  100%{ transform:scaleX(1); opacity:.5; }
+}
+@keyframes lhglow{ 0%,100%{ opacity:1; } 50%{ opacity:.7; } }
+@media(max-width:760px){ .lh-fi{ display:none; } .lh-bzh{ width:110px; height:110px; right:2%; } }
+@media (prefers-reduced-motion: reduce){ .lh .beam, .lh .lamp{ animation:none; } .lh .beam{ opacity:.25; } }
