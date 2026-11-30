@@ -878,3 +878,31 @@ header.nav::after{ content:""; position:absolute; left:0; right:0; bottom:-6px; 
 :root{ --card:#EEF2F3; }
 header.nav{ background:rgba(229,236,238,.95); }
 .hero::after{ filter:none; }
+
+/* ---- Course plotter (index) ---- */
+.chart-nav{ background:var(--paper); padding:18px 20px 14px; }
+.chart-nav .grat path{ stroke:var(--line); stroke-width:1; fill:none; }
+.chart-nav .course{ fill:none; stroke:var(--ink); stroke-width:1.4; stroke-dasharray:6 5; }
+.chart-nav .wpt{ fill:var(--paper); stroke:var(--ink); stroke-width:1.2; }
+.chart-nav .crs{ font-family:'Spectral', serif; font-style:italic; font-size:13px; fill:var(--muted); }
+.chart-nav .flare{ fill:var(--light); opacity:.85; }
+.chart-nav .lt{ fill:var(--ink); }
+.chart-nav .hit{ fill:transparent; }
+.chart-nav .dt{ font-family:'Spectral', serif; font-size:20px; font-weight:600; fill:var(--ink); }
+.chart-nav .ds{ font-family:'IBM Plex Sans', sans-serif; font-size:13.5px; fill:var(--muted); }
+.chart-nav .pos{ fill:none; stroke:var(--ink); stroke-width:1.5; }
+.chart-nav .pos-dot{ fill:var(--ink); }
+.chart-nav .route{ cursor:pointer; outline:none; }
+.chart-nav .route .course{ transition:stroke .2s ease, stroke-width .2s ease; }
+.chart-nav .route:hover .course, .chart-nav .route:focus-visible .course{ stroke:var(--light); stroke-width:2.4; animation:plot 1.2s linear infinite; }
+@keyframes plot{ to{ stroke-dashoffset:-22; } }
+.chart-nav .route{ opacity:1; }
+.viz.anim .route{ opacity:0; transition:opacity .7s ease var(--d,0s); }
+.viz.anim.in .route{ opacity:1; }
+@media (prefers-reduced-motion: reduce){ .chart-nav .route:hover .course{ animation:none; } .viz.anim .route{ opacity:1; } }
+.chart-nav .route:hover .dt, .chart-nav .route:focus-visible .dt{ fill:var(--light); }
+.chart-nav .route:focus-visible .hit{ stroke:var(--ink); stroke-width:1; }
+.course-list{ list-style:none; margin:0; padding:0; border-top:1px solid var(--line-strong); }
+.course-list li a{ display:block; padding:14px 0; border-bottom:1px solid var(--line-strong); text-decoration:none; min-height:44px; }
+.course-list strong{ display:block; font-family:'Spectral', serif; font-size:19px; font-weight:600; color:var(--ink); }
+.course-list span{ font-size:14.5px; color:var(--muted); }
