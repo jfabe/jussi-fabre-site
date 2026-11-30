@@ -6,9 +6,7 @@
     return;
   }
   const groups = [
-    ['.section-head', 0], ['.about-body', 0], ['.about-flags', 0], ['.mx-figure', 0],
-    ['.mx-stat', 0.08], ['.mx-trust li', 0.1], ['.exp-cell', 0.09], ['.sx-card', 0.1], ['.em', 0.08], ['.phase', 0.08], ['.dc-stack > div', 0.08], ['.role-box', 0], ['.split-card', 0.1],
-    ['.cred-list li', 0.06], ['.lang-row', 0.04], ['footer .wrap > *', 0.08]
+    ['.mx-stat', 0.08]
   ];
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {

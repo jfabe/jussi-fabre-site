@@ -14,7 +14,7 @@
 <meta name="description" content="Jussi Fabre's current professional development plan: a six-week maritime OT security programme (IACS UR E26/E27, DNV rules, NMEA and Modbus labs) and an eight-week AI architecture path, Oct–Dec 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="page-cyber">
@@ -44,30 +44,32 @@
   <div class="lights" aria-hidden="true">
     <!-- Archipelago light: squat tower on a granite skerry -->
     <svg class="lh lh-fi" viewBox="0 0 160 130">
-      <defs><linearGradient id="bfi" gradientUnits="userSpaceOnUse" x1="81" y1="0" x2="460" y2="0"><stop offset="0" stop-color="#F3D28A" stop-opacity=".75"/><stop offset="1" stop-color="#F3D28A" stop-opacity="0"/></linearGradient></defs>
+      <defs><linearGradient id="bfi" gradientUnits="userSpaceOnUse" x1="81" y1="0" x2="460" y2="0"><stop offset="0" stop-color="#B0186F" stop-opacity=".75"/><stop offset="1" stop-color="#B0186F" stop-opacity="0"/></linearGradient></defs>
       <polygon class="beam" points="81,39 460,13 460,65" fill="url(#bfi)"/>
-      <path d="M0 130 Q20 104 55 100 Q95 96 125 108 Q145 116 160 130 Z" fill="#173452"/>
-      <polygon points="68,102 94,102 90,50 72,50" fill="#1F4062" stroke="#2C5174"/>
-      <polygon points="70.8,64 91.2,64 90.7,73 71.3,73" fill="#7A3434"/>
-      <rect x="66" y="46" width="30" height="4" fill="#2C5174"/>
-      <rect class="lamp" x="74" y="32" width="14" height="14" fill="#F3D28A"/>
-      <polygon points="71,32 91,32 81,23" fill="#2C5174"/>
+      <path d="M0 130 Q20 104 55 100 Q95 96 125 108 Q145 116 160 130 Z" class="rock"/>
+      <polygon points="68,102 94,102 90,50 72,50" class="tower"/>
+      <polygon class="band" points="70.8,64 91.2,64 90.7,73 71.3,73"/>
+      <rect class="gallery" x="66" y="46" width="30" height="4"/>
+      <text class="char" x="96" y="20">Fl(2) 12s 9M</text>
+      <rect class="lamp" x="74" y="32" width="14" height="14" stroke="#13283D" stroke-width="1"/>
+      <polygon class="gallery" points="71,32 91,32 81,23"/>
     </svg>
     <!-- Breton light: tall tower on a rocky point -->
     <svg class="lh lh-bzh" viewBox="0 0 200 200">
-      <defs><linearGradient id="bbz" gradientUnits="userSpaceOnUse" x1="100" y1="0" x2="-320" y2="0"><stop offset="0" stop-color="#F3D28A" stop-opacity=".75"/><stop offset="1" stop-color="#F3D28A" stop-opacity="0"/></linearGradient></defs>
+      <defs><linearGradient id="bbz" gradientUnits="userSpaceOnUse" x1="100" y1="0" x2="-320" y2="0"><stop offset="0" stop-color="#B0186F" stop-opacity=".75"/><stop offset="1" stop-color="#B0186F" stop-opacity="0"/></linearGradient></defs>
       <polygon class="beam" points="100,39 -320,9 -320,69" fill="url(#bbz)"/>
-      <path d="M0 200 L0 172 Q30 150 60 158 Q80 140 110 150 Q140 138 170 156 Q190 162 200 176 L200 200 Z" fill="#173452"/>
-      <polygon points="88,152 112,152 106,52 94,52" fill="#1F4062" stroke="#2C5174"/>
-      <polygon points="90.6,118 109.4,118 108.2,98 91.8,98" fill="#33597E"/>
-      <polygon points="92.6,82 107.4,82 106.7,66 93.3,66" fill="#33597E"/>
-      <rect x="87" y="47" width="26" height="5" fill="#2C5174"/>
-      <rect class="lamp" x="93" y="30" width="14" height="17" fill="#F3D28A"/>
-      <path d="M90 30 Q100 16 110 30 Z" fill="#2C5174"/>
+      <path d="M0 200 L0 172 Q30 150 60 158 Q80 140 110 150 Q140 138 170 156 Q190 162 200 176 L200 200 Z" class="rock"/>
+      <polygon points="88,152 112,152 106,52 94,52" class="tower"/>
+      <polygon points="90.6,118 109.4,118 108.2,98 91.8,98" class="band-w"/>
+      <polygon points="92.6,82 107.4,82 106.7,66 93.3,66" class="band-w"/>
+      <rect class="gallery" x="87" y="47" width="26" height="5"/>
+      <text class="char" x="114" y="14">Oc(3) 15s 18M</text>
+      <rect class="lamp" x="93" y="30" width="14" height="17" stroke="#13283D" stroke-width="1"/>
+      <path class="gallery" d="M90 30 Q100 16 110 30 Z"/>
     </svg>
   </div>
   <div class="wrap">
-    <div class="eyebrow">Professional development · Oct – Dec 2026</div>
+    <div class="eyebrow">Professional development, Oct – Dec 2026</div>
     <h1>Training plan,<br>in the open</h1>
     <div class="role">Deepening hands-on maritime OT security, and building AI architecture skills.</div>
     <p class="lede">Two structured programmes run in parallel, about 18–20 hours a week in
@@ -76,13 +78,13 @@
     <div class="coords mono">
       <span>IACS UR E26 / E27</span>
       <span>IEC 62443</span>
-      <span>NMEA · MODBUS</span>
-      <span>AGENTIC AI</span>
+      <span>NMEA and Modbus</span>
+      <span>Agentic AI</span>
     </div>
     <div class="cta-row">
-      <a class="btn btn-primary" href="#ot">Maritime OT ↓</a>
-      <a class="btn btn-ghost" href="#ai">AI architecture ↓</a>
-      <a class="btn btn-ghost" href="#parallel">Certification ↓</a>
+      <a class="btn btn-primary" href="#ot">Maritime OT</a>
+      <a class="btn btn-ghost" href="#ai">AI architecture</a>
+      <a class="btn btn-ghost" href="#parallel">Certification</a>
     </div>
   </div>
 </section>
@@ -90,7 +92,7 @@
 <section id="ot">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">Track 1 · 6 weeks · from 26 Oct 2026</div>
+      <div class="eyebrow keep">Track 1, 6 weeks, from 26 Oct 2026</div>
       <h2>Maritime OT security programme</h2>
     </div>
     <p class="dc-intro">Continuing professional development in ship OT: the class rules that govern it,
@@ -165,7 +167,7 @@
 <section class="alt" id="ai">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">Track 2 · 8 weeks · 19 Oct – 13 Dec 2026</div>
+      <div class="eyebrow keep">Track 2, 8 weeks, 19 Oct – 13 Dec 2026</div>
       <h2>AI architecture path</h2>
     </div>
     <p class="dc-intro">A single build runs through the whole path: an IEC 62443 compliance
@@ -235,7 +237,7 @@
 <section id="parallel">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">Running alongside</div>
+      
       <h2>Certification &amp; current awareness</h2>
     </div>
     <div class="cred-cols">
@@ -247,7 +249,7 @@
         <p class="dc-intro" style="margin:0">Each week counts as done only once its
           deliverable exists. Completed labs, demos and certificates are added to this
           page and to the profile as they land.</p>
-        <a class="section-link" href="maritime.html">Maritime OT advisory →</a>
+        <a class="section-link" href="maritime.html">Maritime OT advisory</a>
       </div>
     </div>
   </div>
@@ -255,13 +257,13 @@
 
 <footer id="contact">
   <div class="wrap">
-    <div class="eyebrow">Get in touch</div>
+    
     <h2>Happy to walk through the labs.</h2>
     <p>Open to OT/IT security, maritime cyber and AI architecture roles and engagements —
       remote, hybrid or on-site.</p>
     <div class="contact-row">
       <a class="btn btn-primary" href="mailto:jussi.fabre@protonmail.com">jussi.fabre@protonmail.com</a>
-      <a class="btn btn-ghost" href="https://fi.linkedin.com/in/jussi-fabre" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="https://fi.linkedin.com/in/jussi-fabre" target="_blank" rel="noopener">LinkedIn</a>
     </div>
     <div class="foot-bottom">
       <span>JUSSI FABRE — FINLAND</span>
