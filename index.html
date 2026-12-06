@@ -1,622 +1,375 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Jussi Fabre — OT/ICS Security Architect & Maritime Deck Officer</title>
-<meta name="description" content="Jussi Fabre — Franco-Finnish OT/ICS security architect and merchant navy deck officer. IEC 62443, NIS2, maritime cyber security, and independent research on Baltic Sea subsea cables: Sovereignty on the Seabed.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jussi Fabre · OT and maritime cyber security</title>
 <link rel="canonical" href="https://jfabe.github.io/jussi-fabre-site/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Jussi Fabre — OT/ICS Security Architect & Maritime Deck Officer">
-<meta property="og:description" content="Jussi Fabre — Franco-Finnish OT/ICS security architect and merchant navy deck officer. IEC 62443, NIS2, maritime cyber security, and independent research on Baltic Sea subsea cables: Sovereignty on the Seabed.">
-<meta property="og:url" content="https://jfabe.github.io/jussi-fabre-site/">
-<meta name="twitter:card" content="summary">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Person",
-   "@id": "https://jfabe.github.io/jussi-fabre-site/#person",
-   "name": "Jussi Fabre",
-   "url": "https://jfabe.github.io/jussi-fabre-site/",
-   "jobTitle": "OT/ICS Security Architect",
-   "email": "mailto:jussi.fabre@protonmail.com",
-   "address": {
-    "@type": "PostalAddress",
-    "addressCountry": "FI"
-   },
-   "sameAs": [
-    "https://fi.linkedin.com/in/jussi-fabre"
-   ],
-   "alumniOf": {
-    "@type": "CollegeOrUniversity",
-    "name": "Novia University of Applied Sciences"
-   },
-   "knowsLanguage": [
-    "fi",
-    "fr",
-    "en"
-   ],
-   "knowsAbout": [
-    "OT security",
-    "ICS security",
-    "IEC 62443",
-    "NIS2",
-    "Maritime cyber security",
-    "IACS UR E26",
-    "IACS UR E27",
-    "Subsea cables",
-    "Baltic Sea",
-    "Critical infrastructure resilience",
-    "Hybrid threats",
-    "RIPE Atlas",
-    "BGP"
-   ]
-  },
-  {
-   "@type": "Report",
-   "name": "Sovereignty on the Seabed: Subsea infrastructure, hybrid threats and crisis resilience in the Baltic Sea",
-   "author": {
-    "@id": "https://jfabe.github.io/jussi-fabre-site/#person"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "name": "Centrum Balticum"
-   },
-   "isPartOf": {
-    "@type": "CreativeWorkSeries",
-    "name": "BSR Policy Briefing"
-   },
-   "url": "https://www.centrumbalticum.org/bsr-policy-briefing-8-2026",
-   "datePublished": "2026-11-24",
-   "inLanguage": "en",
-   "keywords": "Baltic Sea, subsea cables, undersea infrastructure, hybrid threats, Eagle S, Balticconnector, Estlink 2, C-Lion1, RIPE Atlas, crisis resilience, sovereign minimum service, Finland"
-  }
- ]
-}
-</script>
+<meta name="description" content="Jussi Fabre, OT/ICS security architect and merchant navy deck officer in Finland. IEC 62443, NIS2 and maritime cyber for ships, plants, data centres and AI in operations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body class="page-combined">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ece6da;      /* warm chart paper, never pure white */
+    --paper-2:#e3dccd;
+    --card:#f3eee4;
+    --ink:#1d2a36;
+    --ink-soft:#4a5866;
+    --navy:#14304a;
+    --navy-2:#0f2538;
+    --sea:#2f6e7a;
+    --signal:#c8553d;     /* lighthouse red, used sparingly */
+    --line:#cfc6b4;
+    --radius:14px;
+    --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;margin:0 0 .5em;color:var(--navy)}
+  h1{font-size:clamp(2.4rem,5.5vw,4.2rem);letter-spacing:-.01em}
+  h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+  h3{font-size:1.25rem}
+  p{margin:0 0 1em}
+  .eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sea);margin-bottom:.8em;display:block}
 
-<header class="nav" id="siteNav">
-  <div class="nav-inner">
-    <a href="index.html" class="brand">
-      <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
-        <circle cx="13" cy="13" r="11.5" stroke="#B0813A" stroke-width="1.4"/>
-        <path d="M13 3.5V6.5M13 19.5V22.5M3.5 13H6.5M19.5 13H22.5" stroke="#2E8B9E" stroke-width="1.4"/>
-        <circle cx="13" cy="13" r="2.6" fill="#163350"/>
-      </svg>
-      <span>Jussi Fabre</span>
-    </a>
-    <nav class="pagelinks">
-      <a href="maritime.html">Maritime</a>
-      <a href="index.html" class="active">Both</a>
-      <a href="cyber.html">Cyber</a>
-      <a href="datacenter.html">DC</a>
-      <a href="ai.html">AI</a>
+  /* top bar */
+
+  .btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;transition:.15s;border:2px solid transparent}
+  .btn-primary{background:var(--signal);color:#fff}
+  .btn-primary:hover{background:#ad4430}
+  .btn-dark{background:var(--navy);color:#fff}
+  .btn-dark:hover{background:var(--navy-2)}
+  .btn-ghost{border-color:currentColor}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+
+  /* hero */
+  .hero{background:var(--navy);color:#e7edf2;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;opacity:.09;background-image:
+    repeating-linear-gradient(0deg,transparent 0 59px,#fff 59px 60px),
+    repeating-linear-gradient(90deg,transparent 0 59px,#fff 59px 60px)}
+  .hero .wrap{position:relative;padding-top:96px;padding-bottom:0}
+  .hero h1{color:#fff;max-width:14ch}
+  .hero .lead{font-size:1.2rem;max-width:44ch;color:#c9d5df;margin-bottom:56px}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:var(--radius) var(--radius) 0 0;overflow:hidden}
+  .split a{display:block;padding:34px 36px 38px;text-decoration:none;transition:.2s}
+  .split .clients{background:var(--signal);color:#fff}
+  .split .clients:hover{background:#b84a33}
+  .split .recruit{background:var(--card);color:var(--navy)}
+  .split .recruit:hover{background:#fbf8f2}
+  .split small{display:block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;opacity:.8;margin-bottom:6px}
+  .split strong{font-family:Fraunces,Georgia,serif;font-size:1.6rem;font-weight:600;display:block;margin-bottom:6px}
+  .split .arrow{display:inline-block;margin-top:10px;font-weight:600}
+  .split a:hover .arrow{transform:translateX(4px)}
+  .split .arrow{transition:.2s}
+
+  section{padding:96px 0}
+  .intro{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
+  .intro p{color:var(--ink-soft);font-size:1.08rem}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .fact{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .fact b{font-family:Fraunces,Georgia,serif;font-size:2rem;color:var(--navy);display:block;line-height:1.1}
+  .fact span{font-size:.92rem;color:var(--ink-soft)}
+
+  /* cards */
+  .alt{background:var(--paper-2)}
+  .head-row{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+  .head-row p{max-width:46ch;color:var(--ink-soft);margin:0}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;text-decoration:none;display:flex;flex-direction:column;transition:.2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(20,48,74,.12);border-color:var(--sea)}
+  .card .num{font-family:Fraunces,Georgia,serif;color:var(--signal);font-size:1rem;margin-bottom:18px}
+  .card p{color:var(--ink-soft);font-size:.96rem;flex:1}
+  .card .more{font-weight:600;color:var(--sea);font-size:.95rem}
+
+  /* proof */
+  .proof{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+  .proof .big{background:var(--navy);color:#dfe7ee;border-radius:var(--radius);padding:44px}
+  .proof .big h3{color:#fff;font-size:1.9rem}
+  .proof .big .meta{font-size:.9rem;color:#9fb3c4;margin-bottom:18px}
+  .parts{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px}
+  .parts span{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 12px;font-size:.85rem}
+  .stack{display:grid;gap:20px}
+  .mini{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .mini p{color:var(--ink-soft);font-size:.96rem}
+  .mini a{font-weight:600;color:var(--sea);text-decoration:none}
+
+  /* bilingual band */
+  .band{background:var(--sea);color:#eef4f5}
+  .band .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .band h2{color:#fff}
+  .band blockquote{margin:0;border-left:3px solid var(--signal);padding-left:22px;font-family:Fraunces,Georgia,serif;font-size:1.25rem;line-height:1.5}
+
+  /* timeline */
+  .tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+  .tl li{position:relative;padding:0 0 30px 30px}
+  .tl li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--sea)}
+  .tl .when{font-size:.85rem;font-weight:600;color:var(--sea);letter-spacing:.04em}
+  .tl h3{margin:.15em 0 .25em;font-size:1.15rem}
+  .tl p{color:var(--ink-soft);font-size:.96rem;margin:0}
+  .two{display:grid;grid-template-columns:1.2fr .8fr;gap:64px}
+  .side h3{margin-top:0}
+  .side ul{padding-left:18px;color:var(--ink-soft);margin:0 0 28px}
+  .side li{margin-bottom:6px}
+
+  /* cta */
+  .cta{background:var(--navy-2);color:#d6e0e8;text-align:center}
+  .cta h2{color:#fff;max-width:20ch;margin:0 auto .4em}
+  .cta p{max-width:52ch;margin:0 auto 32px;color:#aebfcd}
+  .cta .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+
+  @media (max-width:980px){
+    .cards{grid-template-columns:1fr 1fr}
+    .intro,.two,.proof,.band .wrap{grid-template-columns:1fr;gap:40px}
+  }
+  @media (max-width:760px){
+    body{font-size:16px}
+    section{padding:64px 0}
+    .split{grid-template-columns:1fr}
+    .hero .wrap{padding-top:64px}
+    .cards{grid-template-columns:1fr}
+    .proof .big{padding:30px}
+  }
+</style>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body class="page-home">
+
+<div class="topbar">
+  <div class="bwrap">
+    <div class="lang"><a class="on" href="index.html">EN</a>|<a href="index.html#france-finland">FR</a></div>
+    <div><a class="mail" href="mailto:jussi.fabre@protonmail.com">jussi.fabre@protonmail.com</a> &nbsp;·&nbsp; <a href="https://fi.linkedin.com/in/jussi-fabre" target="_blank" rel="noopener">LinkedIn</a></div>
+  </div>
+</div>
+<header class="site" id="siteNav">
+  <div class="bwrap">
+    <a class="logo" href="index.html">Jussi Fabre<span>.</span></a>
+    <input type="checkbox" id="menu" aria-label="Open menu">
+    <label class="burger" for="menu"><span></span></label>
+    <nav class="main">
+      <ul>
+        <li class="has-sub"><a href="index.html#services">Services</a>
+          <ul class="sub">
+            <li><a href="maritime.html">Ships and yards</a></li>
+            <li><a href="cyber.html">Plants and critical sites</a></li>
+            <li><a href="datacenter.html">Data centre builds</a></li>
+            <li><a href="ai.html">AI agents in operations</a></li>
+          </ul>
+        </li>
+        <li class="has-sub"><a href="index.html#work">Work</a>
+          <ul class="sub">
+            <li><a href="index.html#briefing">Sovereignty on the Seabed</a></li>
+            <li><a href="ai.html">Conduit and Fathom prototypes</a></li>
+            <li><a href="ai.html">Case study: decision support</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#france-finland">France–Finland</a></li>
+        <li><a class="nav-cta" href="#contact">Contact</a></li>
+      </ul>
     </nav>
   </div>
 </header>
 
-<section class="hero" id="top">
-  <div class="hero-grid" aria-hidden="true"></div>
-  <div class="lights" aria-hidden="true">
-    <!-- Archipelago light: squat tower on a granite skerry -->
-    <svg class="lh lh-fi" viewBox="0 0 160 130">
-      <defs><linearGradient id="bfi" gradientUnits="userSpaceOnUse" x1="81" y1="0" x2="460" y2="0"><stop offset="0" stop-color="#B0186F" stop-opacity=".75"/><stop offset="1" stop-color="#B0186F" stop-opacity="0"/></linearGradient></defs>
-      <polygon class="beam" points="81,39 460,13 460,65" fill="url(#bfi)"/>
-      <path d="M0 130 Q20 104 55 100 Q95 96 125 108 Q145 116 160 130 Z" class="rock"/>
-      <polygon points="68,102 94,102 90,50 72,50" class="tower"/>
-      <polygon class="band" points="70.8,64 91.2,64 90.7,73 71.3,73"/>
-      <rect class="gallery" x="66" y="46" width="30" height="4"/>
-      <text class="char" x="96" y="20">Fl(2) 12s 9M</text>
-      <rect class="lamp" x="74" y="32" width="14" height="14" stroke="#13283D" stroke-width="1"/>
-      <polygon class="gallery" points="71,32 91,32 81,23"/>
-    </svg>
-    <!-- Breton light: tall tower on a rocky point -->
-    <svg class="lh lh-bzh" viewBox="0 0 200 200">
-      <defs><linearGradient id="bbz" gradientUnits="userSpaceOnUse" x1="100" y1="0" x2="-320" y2="0"><stop offset="0" stop-color="#B0186F" stop-opacity=".75"/><stop offset="1" stop-color="#B0186F" stop-opacity="0"/></linearGradient></defs>
-      <polygon class="beam" points="100,39 -320,9 -320,69" fill="url(#bbz)"/>
-      <path d="M0 200 L0 172 Q30 150 60 158 Q80 140 110 150 Q140 138 170 156 Q190 162 200 176 L200 200 Z" class="rock"/>
-      <polygon points="88,152 112,152 106,52 94,52" class="tower"/>
-      <polygon points="90.6,118 109.4,118 108.2,98 91.8,98" class="band-w"/>
-      <polygon points="92.6,82 107.4,82 106.7,66 93.3,66" class="band-w"/>
-      <rect class="gallery" x="87" y="47" width="26" height="5"/>
-      <text class="char" x="114" y="14">Oc(3) 15s 18M</text>
-      <rect class="lamp" x="93" y="30" width="14" height="17" stroke="#13283D" stroke-width="1"/>
-      <path class="gallery" d="M90 30 Q100 16 110 30 Z"/>
-    </svg>
-  </div>
-  <div class="wrap">
-    <div class="eyebrow">OT/ICS Security Architect, Maritime Deck Officer</div>
-    <h1>Jussi Fabre</h1>
-    <div class="role">Securing critical infrastructure by day, standing watch by sea.</div>
-    <p class="lede">OT/ICS security architecture — zones and conduits, secure remote access,
-      IEC 62443 — on 25+ years of network engineering, held alongside a master-mariner education, an STCW A-II/1 deck
-      officer certificate (2021) and documented sea service in the Baltic and North Sea. Two disciplines, one
-      instinct for how safety-critical systems really behave.</p>
-    <div class="coords mono">
-      <span>60°N, Finland</span>
-      <span>French and Finnish citizen</span>
-      <span>Finnish, French, English</span>
-    </div>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="mailto:jussi.fabre@protonmail.com">Email me</a>
-      <a class="btn btn-ghost" href="https://fi.linkedin.com/in/jussi-fabre" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-  </div>
-</section>
+<main>
 
-<section class="alt" id="course">
+<section class="hero" style="padding:0">
   <div class="wrap">
-    <div class="section-head">
-      <h2>Where is your project heading?</h2>
-    </div>
-    <p class="dc-intro">Pick the course closest to yours. Each one leads to a page written for that situation.</p>
-    <div class="viz chart-nav wide-only">
-      <svg viewBox="0 0 960 450" role="img" aria-label="Four courses from your project: ships and yards, plants and critical sites, data centre builds, AI agents in operations">
-        <g class="grat"><path d="M0 112 H960 M0 224 H960 M0 336 H960 M240 0 V450 M480 0 V450 M720 0 V450"/></g>
-        <g>
-          <circle class="pos" cx="110" cy="235" r="9"/><circle class="pos-dot" cx="110" cy="235" r="2.5"/>
-          <text class="dt" x="110" y="273" text-anchor="middle">Your project</text>
-          <text class="ds" x="110" y="293" text-anchor="middle">today</text>
-        </g>
-      <a href="maritime.html" class="route" style="--d:0.30s">
-        <path class="course" d="M110 235 L380 144 L600 70"/>
-        <circle class="wpt" cx="380" cy="144" r="3.5"/>
-        <text class="crs" x="490" y="98" text-anchor="middle">C 064°</text>
-        <path class="flare" transform="rotate(35 600 70)" d="M600 64 q9 -18 0 -34 q-9 16 0 34 z"/>
-        <circle class="lt" cx="600" cy="70" r="4"/>
-        <rect class="hit" x="580" y="34" width="370" height="64"/>
-        <text class="dt" x="628" y="67">Ships and yards</text>
-        <text class="ds" x="628" y="88">E26/E27 met before delivery</text>
+    <span class="eyebrow" style="color:#8fc3cc">OT security architect · Merchant navy deck officer</span>
+    <h1>Where is your project heading?</h1>
+    <p class="lead">Security architecture for ships, plants and data centres, from someone who has worked both the network and the bridge. Based in Finland, working in Finnish, French and English.</p>
+    <div class="split">
+      <a class="clients" href="#services">
+        <small>For clients</small>
+        <strong>Secure an OT, maritime or AI project</strong>
+        IEC 62443 and NIS2 work with a clear scope and deliverables.
+        <span class="arrow">See the services →</span>
       </a>
-      <a href="cyber.html" class="route" style="--d:0.55s">
-        <path class="course" d="M110 235 L380 205 L600 180"/>
-        <circle class="wpt" cx="380" cy="205" r="3.5"/>
-        <text class="crs" x="490" y="183" text-anchor="middle">C 078°</text>
-        <path class="flare" transform="rotate(35 600 180)" d="M600 174 q9 -18 0 -34 q-9 16 0 34 z"/>
-        <circle class="lt" cx="600" cy="180" r="4"/>
-        <rect class="hit" x="580" y="144" width="370" height="64"/>
-        <text class="dt" x="628" y="177">Plants and critical sites</text>
-        <text class="ds" x="628" y="198">Zones, conduits, safe remote access</text>
+      <a class="recruit" href="#experience">
+        <small>For recruiters</small>
+        <strong>Hire a senior OT/IT security architect</strong>
+        25+ years in critical infrastructure, telecom and cloud.
+        <span class="arrow">See experience →</span>
       </a>
-      <a href="datacenter.html" class="route" style="--d:0.80s">
-        <path class="course" d="M110 235 L380 265 L600 290"/>
-        <circle class="wpt" cx="380" cy="265" r="3.5"/>
-        <text class="crs" x="490" y="269" text-anchor="middle">C 101°</text>
-        <path class="flare" transform="rotate(35 600 290)" d="M600 284 q9 -18 0 -34 q-9 16 0 34 z"/>
-        <circle class="lt" cx="600" cy="290" r="4"/>
-        <rect class="hit" x="580" y="254" width="370" height="64"/>
-        <text class="dt" x="628" y="287">Data centre builds</text>
-        <text class="ds" x="628" y="308">Security settled in the contract</text>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap intro">
+    <div>
+      <span class="eyebrow">Two regulated worlds, one architecture</span>
+      <h2>Industrial security work, shaped by time at sea.</h2>
+      <p>My background is OT/ICS security: zones and conduits, secure remote access, risk assessments and the documents that let operators live with the result. Before that came carrier-grade backbone networks at Nokia Siemens Networks, Telenor and DE-CIX, and nuclear OT at AREVA NP.</p>
+      <p>Alongside that I trained as a master mariner at Novia UAS and sailed as a deck officer in the Baltic and North Sea. That combination matters when a vessel has to meet IACS UR E26/E27 and an onshore site has to meet NIS2 under the same owner.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>25+</b><span>years in critical infrastructure, telecom and cloud</span></div>
+      <div class="fact"><b>249</b><span>documented seagoing days, 2017–2024</span></div>
+      <div class="fact"><b>3</b><span>working languages: FI, FR, EN</span></div>
+      <div class="fact"><b>8/2026</b><span>BSR Policy Briefing, Centrum Balticum</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="services">
+  <div class="wrap">
+    <div class="head-row">
+      <div><span class="eyebrow">Services</span><h2>Pick your starting point</h2></div>
+      <p>Each path has its own page with the problems it covers, what you get at the end and how an engagement runs.</p>
+    </div>
+    <div class="cards">
+      <a class="card" href="maritime.html">
+        <div class="num">01</div>
+        <h3>Ships and yards</h3>
+        <p>Fleet and newbuild cyber requirements, class notation preparation for shipowners, onboard OT segmentation.</p>
+        <span class="more">Maritime →</span>
       </a>
-      <a href="ai.html" class="route" style="--d:1.05s">
-        <path class="course" d="M110 235 L380 326 L600 400"/>
-        <circle class="wpt" cx="380" cy="326" r="3.5"/>
-        <text class="crs" x="490" y="354" text-anchor="middle">C 116°</text>
-        <path class="flare" transform="rotate(35 600 400)" d="M600 394 q9 -18 0 -34 q-9 16 0 34 z"/>
-        <circle class="lt" cx="600" cy="400" r="4"/>
-        <rect class="hit" x="580" y="364" width="370" height="64"/>
-        <text class="dt" x="628" y="397">AI agents in operations</text>
-        <text class="ds" x="628" y="418">Limits an auditor can check</text>
+      <a class="card" href="cyber.html">
+        <div class="num">02</div>
+        <h3>Plants and critical sites</h3>
+        <p>IEC 62443 zones and conduits, remote access design, risk assessment and NIS2 groundwork for operators.</p>
+        <span class="more">OT security →</span>
       </a>
-      </svg>
-      <div class="cap">Courses plotted from where you are. Select one to open its page.</div>
-    </div>
-    <ul class="course-list narrow-only">
-      <li><a href="maritime.html"><strong>Ships and yards</strong><span>E26/E27 met before delivery</span></a></li>
-      <li><a href="cyber.html"><strong>Plants and critical sites</strong><span>Zones, conduits, safe remote access</span></a></li>
-      <li><a href="datacenter.html"><strong>Data centre builds</strong><span>Security settled in the contract</span></a></li>
-      <li><a href="ai.html"><strong>AI agents in operations</strong><span>Limits an auditor can check</span></a></li>
-    </ul>
-  </div>
-</section>
-
-<section id="about">
-  <div class="wrap">
-    <div class="about-split">
-      <div>
-        <div class="section-head">
-          <h2>Two regulated worlds, one architecture</h2>
-        </div>
-        <div class="about-body">
-          <p>My OT work runs from a nuclear environment at AREVA NP to zones-and-conduits
-            segmentation and secure remote access for industrial clients at Tietoevry, and
-            on to IEC 62443-4-1/4-2 product security and shipboard systems. Underneath sits
-            25 years of carrier-grade network engineering, which is where most OT attacks
-            actually start.</p>
-          <p>The maritime side is a master-mariner degree (270 ECTS), an STCW A-II/1 deck
-            officer certificate from 2021 and logged sea service in the Baltic and North Sea.
-            Ships are safety-critical, tightly regulated cyber-physical systems, and IACS UR
-            E26/E27 now asks owners and yards to prove it. I bring the architecture and the
-            watchkeeper's sense of how these systems behave when something goes wrong.</p>
-        </div>
-        <div class="about-flags">
-          <span class="flag">IEC 62443</span>
-          <span class="flag">NIS2</span>
-          <span class="flag">IACS UR E26/E27</span>
-          <span class="flag">Azure, GCP, AWS</span>
-          <span class="flag">Agentic AI</span>
-        </div>
-      </div>
-      <aside class="noon" aria-label="Position report">
-        <div class="noon-head"><span>Position report</span><span class="noon-time">12:00 LT</span></div>
-        <dl>
-          <div><dt>Position</dt><dd>60°N, Finland. Full EU work rights</dd></div>
-          <div><dt>Course</dt><dd>OT/ICS security architecture</dd></div>
-          <div><dt>Distance run</dt><dd><span data-count="25">25</span>+ years in networks and security</dd></div>
-          <div><dt>Certificate</dt><dd>STCW A-II/1, deck officer (2021)</dd></div>
-          <div><dt>Sea area</dt><dd>Baltic and North Sea</dd></div>
-          <div><dt>Radio</dt><dd>Finnish, French, English</dd></div>
-          <div><dt>Remarks</dt><dd><a href="#france-finland">FR and FI single point of contact</a></dd></div>
-        </dl>
-      </aside>
+      <a class="card" href="datacenter.html">
+        <div class="num">03</div>
+        <h3>Data centre builds</h3>
+        <p>Security architecture and connectivity resilience for new sites, with help on Finnish permits and rules for French developers.</p>
+        <span class="more">Data centres →</span>
+      </a>
+      <a class="card" href="ai.html">
+        <div class="num">04</div>
+        <h3>AI agents in operations</h3>
+        <p>Security reviews and testing of AI systems that touch OT or maritime operations, and guardrails before go-live.</p>
+        <span class="more">AI security →</span>
+      </a>
     </div>
   </div>
 </section>
 
-<section class="bridge" id="france-finland">
+<section id="work">
   <div class="wrap">
-    <div class="section-head">
-      <div>
-        
-        <h2>One technical counterpart between France and Finland</h2>
-      </div>
-      <p class="bridge-sub"><span lang="fr">Interlocuteur unique</span>, <span lang="fi">yksi yhteyshenkilö</span></p>
+    <div class="head-row">
+      <div><span class="eyebrow">Recent work</span><h2>What I've published and built</h2></div>
     </div>
-    <div class="about-body">
-      <p>Native in both French and Finnish, and a dual citizen of both countries, I act
-        as a single technical point of contact for French and Finnish
-        organisations working together on technology. Engineers, regulators and
-        executives are addressed in their own language — no interpreter in the
-        loop, and no technical or regulatory nuance lost in translation.</p>
-      <p>The focus sits where my two careers meet: cybersecurity for ships and
-        ports, the security of AI systems, and the protection of industrial and
-        critical infrastructure.</p>
-    </div>
-
-    <div class="exp-grid cols-3 bridge-grid">
-      <div class="exp-cell">
-        <h3>Maritime cyber</h3>
-        <ul>
-          <li class="tagline">Shipowners, shipyards and maritime suppliers on both sides</li>
-          <li class="tagline">Vessel OT security and classification cyber requirements</li>
-          <li class="tagline">Fleet self-assessment — see <a class="section-link" href="ai.html">Fathom</a></li>
-          <li class="tagline">Bridge-to-boardroom: a deck officer who speaks security</li>
-        </ul>
+    <div class="proof">
+      <div class="big" id="briefing">
+        <span class="eyebrow" style="color:#8fc3cc">Research briefing</span>
+        <h3>Sovereignty on the Seabed</h3>
+        <div class="meta">BSR Policy Briefing 8/2026 · Centrum Balticum · November 2026</div>
+        <p>A look at the Baltic Sea subsea cable incidents and what resilience requires when the network, the ship and the state each own part of the problem.</p>
+        <div class="parts"><span>Network</span><span>Ship</span><span>State</span><span>Crisis resilience</span></div>
+        <a class="btn btn-primary" href="https://www.centrumbalticum.org/bsr-policy-briefing-8-2026" target="_blank" rel="noopener">Read the briefing</a>
       </div>
-      <div class="exp-cell">
-        <h3>AI security</h3>
-        <ul>
-          <li class="tagline">Security reviews of AI and agentic systems</li>
-          <li class="tagline">Guardrails for AI agents in industrial settings — see <a class="section-link" href="ai.html">Conduit</a></li>
-          <li class="tagline">OSINT-based exposure reviews</li>
-          <li class="tagline">EU AI Act readiness, explained in FR and FI</li>
-        </ul>
-      </div>
-      <div class="exp-cell">
-        <h3>OT &amp; critical infrastructure</h3>
-        <ul>
-          <li class="tagline">IEC 62443 architecture and audit</li>
-          <li class="tagline">NIS2 as transposed in France and in Finland</li>
-          <li class="tagline">Dialogue with ANSSI and Traficom NCSC-FI frameworks</li>
-          <li class="tagline">Telecom, cloud and data-centre interconnection</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="bridge-how">
-      <div><span class="k mono">01</span><span>Partner and supplier search in the other country</span></div>
-      <div><span class="k mono">02</span><span>Technical due diligence and security review</span></div>
-      <div><span class="k mono">03</span><span>Bilingual specifications, reports and workshops</span></div>
-      <div><span class="k mono">04</span><span>On-site presence in Finland and France</span></div>
-    </div>
-
-    <details class="bridge-fr" lang="fr">
-      <summary class="mono">Lire en français</summary>
-      <h3>Un interlocuteur technique unique entre la France et la Finlande</h3>
-      <p>Natif en français comme en finnois, et binational, je joue le rôle
-        d'interlocuteur technique unique pour les organisations françaises et
-        finlandaises qui travaillent ensemble sur des sujets technologiques.
-        Ingénieurs, autorités et dirigeants sont abordés dans leur propre langue :
-        pas d'interprète, et aucune nuance technique ou réglementaire perdue en route.</p>
-      <p>Mon champ d'action se situe là où mes deux carrières se rejoignent :
-        la cybersécurité des navires et des ports, la sécurité des systèmes
-        d'intelligence artificielle, et la protection des infrastructures
-        industrielles et critiques.</p>
-      <div class="bridge-fr-cols">
-        <div>
-          <h4>Cyber maritime</h4>
-          <ul>
-            <li>Armateurs, chantiers navals et équipementiers des deux pays</li>
-            <li>Sécurité OT à bord et exigences cyber des sociétés de classification</li>
-            <li>Auto-évaluation de flotte — voir <a class="section-link" href="ai.html">Fathom</a></li>
-            <li>De la passerelle au comité de direction : un officier de pont qui parle sécurité</li>
-          </ul>
+      <div class="stack">
+        <div class="mini">
+          <span class="eyebrow">Prototype</span>
+          <h3>Conduit</h3>
+          <p>An IEC 62443 security gateway for AI agents, built as a working React prototype. Fathom, its sibling, is a vessel self-assessment tool.</p>
+          <a href="ai.html">See the prototypes →</a>
         </div>
-        <div>
-          <h4>Sécurité de l'IA</h4>
-          <ul>
-            <li>Revues de sécurité des systèmes d'IA et des agents</li>
-            <li>Garde-fous pour agents IA en milieu industriel — voir <a class="section-link" href="ai.html">Conduit</a></li>
-            <li>Revues d'exposition fondées sur l'OSINT</li>
-            <li>Préparation à l'AI Act européen, expliquée en français et en finnois</li>
-          </ul>
+        <div class="mini">
+          <span class="eyebrow">Case study</span>
+          <h3>From prototype to decision support</h3>
+          <p>Independent review of a situational-awareness tool, a source-tracking audit trail and a prioritised roadmap with build-ready specs.</p>
+          <a href="ai.html">Read the case study →</a>
         </div>
-        <div>
-          <h4>OT &amp; infrastructures critiques</h4>
-          <ul>
-            <li>Architecture et audit IEC 62443</li>
-            <li>NIS2 telle que transposée en France et en Finlande</li>
-            <li>Référentiels ANSSI et Traficom NCSC-FI</li>
-            <li>Télécoms, cloud et interconnexion de centres de données</li>
-          </ul>
-        </div>
-      </div>
-      <p class="bridge-fr-how">Recherche de partenaires et de fournisseurs dans l'autre pays ·
-        due diligence technique et revue de sécurité · spécifications, rapports et ateliers
-        bilingues · présence sur site en Finlande et en France.</p>
-    </details>
-  </div>
-</section>
-
-<section id="research" class="deep">
-  <div class="wrap">
-    <div class="section-head">
-      
-      <h2>Sovereignty on the Seabed</h2>
-    </div>
-    <div class="about-body" style="margin-bottom:32px">
-      <p><b>Subsea infrastructure, hybrid threats and crisis resilience in the Baltic Sea.</b>
-        Published on 24 November 2026 as <a class="section-link" href="https://www.centrumbalticum.org/bsr-policy-briefing-8-2026" target="_blank" rel="noopener">BSR Policy Briefing 8/2026</a>
-        by Centrum Balticum.
-        Written on my own initiative and independently of any employer or client, it brings
-        together the three worlds this site is about: networks, ships and critical infrastructure.</p>
-      <p>Between October 2023 and January 2026, subsea cables and a gas pipeline in the Baltic Sea
-        were damaged in at least eight incidents, most of them by a merchant ship dragging its anchor.
-        The briefing reads these incidents from three angles at once and asks what Finland would need
-        if many international links were lost at the same time. It is strictly evidence-based and
-        does not attribute the incidents to any state.</p>
-    </div>
-    <div class="sx-grid">
-      <article class="sx-card">
-        <div class="sx-top"><div class="sx-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 11l10-4M7 13l10 4M19 8v8"/></svg></div>
-          <div><div class="sx-k">01 &mdash; The network</div><h3>How the Internet routed around the cuts</h3></div></div>
-        <p class="sx-why">Analysis of public RIPE Atlas and RIS measurements: traffic rerouted largely without packet loss, but a second winter of cuts produced the first signs of congestion &mdash; resilience that depends on many alternatives staying available.</p>
-        <div class="sx-std"><span>RIPE Atlas</span><span>BGP</span><span>Latency &amp; packet loss</span></div>
-      </article>
-      <article class="sx-card">
-        <div class="sx-top"><div class="sx-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v15"/><circle cx="12" cy="4.5" r="1.5"/><path d="M8 8h8"/><path d="M5 14a7 7 0 0 0 14 0"/><path d="M5 14l-2 1M19 14l2 1"/></svg></div>
-          <div><div class="sx-k">02 &mdash; The ship</div><h3>The view from the bridge</h3></div></div>
-        <p class="sx-why">How an anchor is secured, how it can run out unnoticed, and what logging and port state control could reveal &mdash; written from a deck officer&#8217;s perspective and reviewed by an experienced ship master.</p>
-        <div class="sx-std"><span>Anchor securing</span><span>Bridge procedures</span><span>Port state control</span></div>
-      </article>
-      <article class="sx-card">
-        <div class="sx-top"><div class="sx-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4H4z"/><path d="M6 9v8M10 9v8M14 9v8M18 9v8"/><path d="M3 20h18"/></svg></div>
-          <div><div class="sx-k">03 &mdash; The state</div><h3>Law, policy and economics</h3></div></div>
-        <p class="sx-why">Jurisdiction in exclusive economic zones, the court cases, EU and allied measures, and the economic costs of disruption &mdash; who bears them, and what repair readiness is worth.</p>
-        <div class="sx-std"><span>UNCLOS</span><span>EU Action Plan</span><span>Costs &amp; incentives</span></div>
-      </article>
-      <article class="sx-card">
-        <div class="sx-top"><div class="sx-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-          <div><div class="sx-k">04 &mdash; Crisis resilience</div><h3>A sovereign minimum service</h3></div></div>
-        <p class="sx-why">The functions that must keep running in Finland when international links are down: OT systems able to operate in island mode, essential digital services on national infrastructure, guaranteed repair &mdash; and design considerations for planners of new links.</p>
-        <div class="sx-std"><span>IEC 62443</span><span>OT island mode</span><span>Route diversity</span></div>
-      </article>
-    </div>
-    <div class="about-body" style="margin-top:32px">
-      <p><b>My contribution:</b> the idea, research design and writing; my own analysis of the
-        network measurements; the maritime and OT security analysis; and the synthesis of more than
-        170 public sources, from court rulings and government bills to operator and industry data.</p>
-      <p><b>Publication:</b> Fabre, J. (2026). <i>Sovereignty on the Seabed: Subsea infrastructure,
-        hybrid threats and crisis resilience in the Baltic Sea.</i> BSR Policy Briefing 8/2026,
-        Centrum Balticum Foundation, Turku, 24 November 2026.</p>
-      <p class="cta-row" style="margin-top:22px"><a class="btn btn-primary" href="https://www.centrumbalticum.org/bsr-policy-briefing-8-2026" target="_blank" rel="noopener">Read the briefing</a></p>
-    </div>
-  </div>
-</section>
-
-
-<section id="voyage">
-  <div class="wrap">
-    <div class="section-head">
-      
-      <h2>The voyage</h2>
-      <p class="lead-in">Every port of call so far, logged the way a deck log is kept: date, position, remarks.</p>
-    </div>
-    <div class="voyage">
-      <div class="course-line" aria-hidden="true"></div>
-
-      <div class="stop dom-cyber">
-        <div class="node node--cyber"></div>
-        <div class="datetag">Mar 2025 — Jun 2026</div>
-        <h3>OT/IT Security Architect</h3>
-        <div class="org">Tietoevry Tech Services / Vivicta · Turku</div>
-        <p class="desc">OT network segmentation (zones and conduits), secure remote
-          access and OT risk assessments under IEC 62443 and NIS2 for industrial and
-          critical-infrastructure clients; centralised IT/OT security monitoring, from
-          log sources and detection rules to incident response support; security
-          architecture documentation and guidelines for operations teams.</p>
-      </div>
-
-      <div class="stop dom-cyber">
-        <div class="node node--cyber"></div>
-        <div class="datetag">Aug 2021 — May 2024</div>
-        <h3>Senior Consultant, Cloud &amp; Security Architecture</h3>
-        <div class="org">CGI Finland · Turku</div>
-        <p class="desc">Azure, GCP and AWS cloud and security architecture for Metso
-          Outotec, Valmet, and HSY; FortiGate network security and IaC delivery
-          (Terraform, ARM, Bicep).</p>
-      </div>
-
-      <div class="stop dom-sea">
-        <div class="node node--sea"></div>
-        <div class="datetag">Apr 2017 — Jul 2024</div>
-        <h3>Sea Service, Deck Department</h3>
-        <div class="org">Finnlines group, Viking Line &amp; domestic-trade vessels · Baltic / North Sea</div>
-        <p class="desc">Documented sea service (Traficom record), from trainee rating to
-          deck officer cadet and deck rating; bridge watches and cargo operations on RoRo vessels,
-          ISPS/SOLAS/MARPOL, and RINA classification survey exposure.</p>
-      </div>
-
-      <div class="stop dom-sea">
-        <div class="node node--sea"></div>
-        <div class="datetag">Sep 2016 — Nov 2021</div>
-        <h3>Bachelor of Maritime Management (Master Mariner programme)</h3>
-        <div class="org">Novia University of Applied Sciences · Turku · 270 ECTS</div>
-        <p class="desc">Full-time merchant navy deck officer education combined with
-          seagoing training periods; qualified as STCW A-II/1 Officer of the Watch in
-          October 2021. Included a six-month work period at DE-CIX in Frankfurt (2018–2019).</p>
-      </div>
-
-      <div class="stop dom-cyber">
-        <div class="node node--cyber"></div>
-        <div class="datetag">2018 — 2019</div>
-        <h3>Network Engineer</h3>
-        <div class="org">DE-CIX · Frankfurt</div>
-        <p class="desc">Six-month assignment during the master mariner studies.
-          Interconnection operations at one of the world's largest
-          internet exchanges — BGP, OSPF, MPLS, and VPLS on Nokia SR-series routers.</p>
-      </div>
-
-      <div class="stop dom-cyber">
-        <div class="node node--cyber"></div>
-        <div class="datetag">Feb — Oct 2013</div>
-        <h3>IP Consultant / Network Architect</h3>
-        <div class="org">Telenor Group · Oslo</div>
-        <p class="desc">HLD/LLD network architecture, MPLS TE, and LTE Diameter roaming
-          for large-scale connectivity expansion.</p>
-      </div>
-
-      <div class="stop dom-cyber">
-        <div class="node node--cyber"></div>
-        <div class="datetag">Aug 2010 — Jan 2013</div>
-        <h3>PS Core IP Architect</h3>
-        <div class="org">Nokia Siemens Networks</div>
-        <p class="desc">3G mobile core network design and deployment (SGSN/GGSN);
-          national data-core expansion in Sweden.</p>
-      </div>
-
-      <div class="stop dom-cyber">
-        <div class="node node--cyber"></div>
-        <div class="datetag">2000 — 2010</div>
-        <h3>Earlier career</h3>
-        <div class="org">AREVA NP · HP · JerseyTelecom · Getronics · Alcatel · Verizon/UUNET</div>
-        <p class="desc">A decade of network and security engineering across France,
-          the UK, Jersey, and the Nordics, including OT/ICS security work in a nuclear
-          environment at AREVA NP.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="alt" id="expertise">
+<section class="band" id="france-finland">
   <div class="wrap">
-    <div class="section-head">
-      
-      <h2>What I bring to a project</h2>
+    <div>
+      <span class="eyebrow" style="color:#cfe6ea">France–Finland</span>
+      <h2>One contact for both sides</h2>
+      <p>Franco-Finnish and native in both languages. French companies entering Finland, and Finnish ones working with French partners, get one person who handles the technical work and the conversation.</p>
     </div>
-    <div class="exp-grid">
-      <div class="exp-cell">
-        <h3>OT/ICS &amp; Network Security</h3>
-        <ul>
-          <li><span>OT/ICS Security — IEC 62443</span><span class="yrs">Delivered</span></li>
-          <li><span>Zones &amp; Conduits · Secure Remote Access</span><span class="yrs">Delivered</span></li>
-          <li><span>Nuclear OT Environment — AREVA NP</span><span class="yrs">2000s</span></li>
-          <li><span>Network Architecture &amp; Engineering</span><span class="yrs">25y</span></li>
-          <li><span>Security Consulting &amp; Design</span><span class="yrs">Delivered</span></li>
-          <li><span>Telecom Backbone / ISP Networks</span><span class="yrs">13y</span></li>
-          <li><span>BGP / MPLS / IP Network Design</span><span class="yrs">15y</span></li>
-        </ul>
-      </div>
-      <div class="exp-cell">
-        <h3>Cloud &amp; Cybersecurity</h3>
-        <ul>
-          <li><span>Azure Cloud Architecture</span><span class="yrs">3y+</span></li>
-          <li><span>Multi-Cloud — Azure, GCP, AWS</span><span class="yrs">3y+</span></li>
-          <li><span>Cybersecurity Governance &amp; NIS2</span><span class="yrs">Applied</span></li>
-          <li><span>Infrastructure as Code — Terraform, Bicep</span><span class="yrs">3y</span></li>
-          <li><span>Fortinet / FortiGate Security</span><span class="yrs">3y</span></li>
-        </ul>
-      </div>
-      <div class="exp-cell">
-        <h3>Maritime Operations</h3>
-        <ul>
-          <li><span>Sea Service, Deck Department (Traficom record)</span><span class="yrs">2017–2024</span></li>
-          <li><span>Master-Mariner Programme, Novia UAS</span><span class="yrs">270 ECTS</span></li>
-          <li><span>Navigation, ECDIS &amp; Passage Planning</span><span class="yrs">2017–24</span></li>
-          <li><span>RoRo &amp; Cargo Vessel Operations</span><span class="yrs">2017–24</span></li>
-          <li><span>Maritime Safety — ISPS / SOLAS / MARPOL</span><span class="yrs">2017–24</span></li>
-          <li><span>Classification Survey Exposure — RINA</span><span class="yrs">On site</span></li>
-        </ul>
-      </div>
-      <div class="exp-cell">
-        <h3>Leadership &amp; Delivery</h3>
-        <ul>
-          <li><span>Project &amp; Stakeholder Management</span><span class="yrs">12y</span></li>
-          <li><span>Critical Infrastructure &amp; Industrial Clients</span><span class="yrs">10y</span></li>
-          <li><span>Technical Documentation &amp; Governance</span><span class="yrs">15y</span></li>
-          <li><span>Trilingual Client Engagement — FI/FR/EN</span><span class="yrs">25y</span></li>
-        </ul>
-      </div>
-    </div>
+    <blockquote lang="fr">Un interlocuteur unique, francophone et finnophone, pour vos projets de cybersécurité maritime, de sécurité OT et d'IA entre la France et la Finlande.</blockquote>
   </div>
 </section>
 
-<section id="credentials">
-  <div class="wrap">
-    <div class="section-head">
-      
-      <h2>Certifications &amp; languages</h2>
-    </div>
-    <div class="cred-cols">
-      <ul class="cred-list">
-        <li><span class="tag">In-depth study</span><span><span class="name">CISSP</span><span class="issuer">(ISC)&sup2; &mdash; all eight domains studied in depth; exam not yet taken</span></span></li>
-        <li><span class="tag done">Course</span><span><span class="name">SC-200: Microsoft Security Operations Analyst</span><span class="issuer">Microsoft training completed &middot; applied in practice</span></span></li>
-        <li><span class="tag done">Course</span><span><span class="name">AZ-104: Microsoft Azure Administrator</span><span class="issuer">Microsoft training completed &middot; applied in practice</span></span></li>
-        <li><span class="tag done">2021</span><span><span class="name">STCW A-II/1 Officer of the Watch Certificate of Competency</span><span class="issuer">Traficom, Finland — issued 28.10.2021 · revalidation in progress (refresher training Nov 2026)</span></span></li>
-        <li><span class="tag done">2021</span><span><span class="name">STCW Combined Certificate of Proficiency, VI/1–VI/6</span><span class="issuer">Traficom, Finland — issued 02.11.2021 · revalidation in progress</span></span></li>
-        <li><span class="tag done">2021</span><span><span class="name">Basic Training for Oil &amp; Chemical Tanker Cargo Operations</span><span class="issuer">Traficom, Finland</span></span></li>
-        <li><span class="tag done">2018</span><span><span class="name">ECDIS Course</span><span class="issuer">Aboa Mare / Novia UAS</span></span></li>
+<section class="alt" id="experience">
+  <div class="wrap two">
+    <div>
+      <span class="eyebrow">Experience</span>
+      <h2>Career</h2>
+      <ul class="tl">
+        <li><div class="when">Mar 2025 – Jun 2026</div><h3>OT/IT Security Architect · Tietoevry Tech Services (now Vivicta)</h3><p>OT segmentation, secure remote access, risk assessments and security guidelines for industrial customers.</p></li>
+        <li><div class="when">Aug 2021 – May 2024</div><h3>Security Consultant · CGI Finland</h3><p>Critical infrastructure and cloud security, vulnerability management with client teams, FortiGate IPsec VPN design, customer workshops.</p></li>
+        <li><div class="when">Sep 2016 – Nov 2021</div><h3>Master Mariner studies and seagoing service · Novia UAS</h3><p>Bachelor's in Maritime Management, 270 ECTS. Sea service on Finnlines-group and domestic vessels, plus a six-month work period at DE-CIX Frankfurt. STCW A-II/1 completed October 2021.</p></li>
+        <li><div class="when">2013</div><h3>Network engineer, freelance · Telenor, Oslo</h3><p>Backbone services built independently, from the transit and peering side.</p></li>
+        <li><div class="when">2010 – 2013</div><h3>Nokia Siemens Networks</h3><p>Carrier-grade telecom backbone engineering.</p></li>
+        <li><div class="when">2000 – 2010</div><h3>AREVA NP and earlier roles</h3><p>Nuclear OT/ICS security, then telecom and IT at JerseyTelecom, Alcatel, Verizon/UUNET, HP and Getronics.</p></li>
       </ul>
-      <div>
-        <div class="lang-row"><span>Finnish</span><span class="level mono">NATIVE</span></div>
-        <div class="lang-row"><span>French</span><span class="level mono">NATIVE</span></div>
-        <div class="lang-row"><span>English</span><span class="level mono">FULL PROFESSIONAL</span></div>
-        <div class="lang-row"><span>Swedish</span><span class="level mono">LIMITED WORKING</span></div>
-        <div class="lang-row"><span>Spanish</span><span class="level mono">LIMITED WORKING</span></div>
-        <div class="lang-row"><span>German</span><span class="level mono">ELEMENTARY</span></div>
-        <div class="lang-row"><span>Italian</span><span class="level mono">ELEMENTARY</span></div>
-      </div>
+    </div>
+    <aside class="side">
+      <h3>Skills</h3>
+      <ul>
+        <li>OT/ICS and network security</li>
+        <li>Cloud security (Azure, GCP)</li>
+        <li>Maritime operations</li>
+        <li>Leadership and delivery</li>
+      </ul>
+      <h3>Training and certificates</h3>
+      <ul>
+        <li>CISSP: studied in depth, exam not yet taken</li>
+        <li>Microsoft SC-200 and AZ-104 training, applied in practice</li>
+        <li>STCW A-II/1 deck officer, 2021</li>
+        <li>ECDIS course</li>
+      </ul>
+      <h3>Languages</h3>
+      <ul>
+        <li>Finnish and French, native</li>
+        <li>English, full professional</li>
+        <li>Swedish, Spanish, German, Italian</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <span class="eyebrow" style="color:#8fc3cc">Next step</span>
+    <h2>Have a project, or a role to fill?</h2>
+    <p>Open to OT/ICS, industrial and maritime cyber work, as a permanent hire or on a consulting basis. Email is the quickest way to reach me.</p>
+    <div class="btns">
+      <a class="btn btn-primary" href="mailto:jussi.fabre@protonmail.com">Send an email</a>
+      <a class="btn btn-ghost" href="https://fi.linkedin.com/in/jussi-fabre" target="_blank" rel="noopener">Connect on LinkedIn</a>
     </div>
   </div>
 </section>
 
-<footer id="contact">
-  <div class="wrap">
-    
-    <h2>Open to OT/ICS security, industrial and maritime cyber engagements.</h2>
-    <p>Based in Finland. Open to permanent roles as well as consulting and
-      advisory work across critical infrastructure, industrial and maritime
-      organisations — remote, hybrid or on-site.</p>
-    <div class="contact-row">
-      <a class="btn btn-primary" href="mailto:jussi.fabre@protonmail.com">jussi.fabre@protonmail.com</a>
-      <a class="btn btn-ghost" href="https://fi.linkedin.com/in/jussi-fabre" target="_blank" rel="noopener">LinkedIn</a>
+</main>
+
+<div class="site-foot">
+  <div class="bwrap">
+    <div class="cols">
+      <div><h4>Jussi Fabre</h4><p>OT/ICS security architect and merchant navy deck officer.<br>Finland.</p></div>
+      <div><h4>Services</h4><ul>
+        <li><a href="maritime.html">Ships and yards</a></li>
+        <li><a href="cyber.html">Plants and critical sites</a></li>
+        <li><a href="datacenter.html">Data centre builds</a></li>
+        <li><a href="ai.html">AI agents in operations</a></li></ul></div>
+      <div><h4>Work</h4><ul>
+        <li><a href="index.html#briefing">Sovereignty on the Seabed</a></li>
+        <li><a href="ai.html">Prototypes</a></li>
+        <li><a href="index.html#experience">Experience</a></li></ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><a href="mailto:jussi.fabre@protonmail.com">jussi.fabre@protonmail.com</a></li>
+        <li><a href="https://fi.linkedin.com/in/jussi-fabre" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://tinyurl.com/fabrej">tinyurl.com/fabrej</a></li></ul></div>
     </div>
-    <div class="foot-bottom">
-      <span>JUSSI FABRE — FINLAND</span>
-      <span>STCW A-II/1 COMPLETED 2021 · FI/FR/EN</span>
-    </div>
+    <div class="legal"><span>© 2026 Jussi Fabre</span><span>No cookies, no tracking.</span></div>
   </div>
-</footer>
+</div>
 
 <script src="script.js"></script>
-<script src="motion.js"></script>
 </body>
 </html>

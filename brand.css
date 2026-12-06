@@ -1,0 +1,101 @@
+/* Shared site chrome: top bar, header with dropdown nav, footer columns.
+   Also re-tones the older subpage styles (style.css) to the same palette. */
+:root{
+  --b-paper:#ece6da;
+  --b-paper-2:#e3dccd;
+  --b-card:#f3eee4;
+  --b-ink:#1d2a36;
+  --b-ink-soft:#4a5866;
+  --b-navy:#14304a;
+  --b-navy-2:#0f2538;
+  --b-sea:#2f6e7a;
+  --b-sea-light:#8fc3cc;
+  --b-signal:#c8553d;
+  --b-signal-light:#e39a87;
+  --b-line:#cfc6b4;
+}
+
+/* top bar */
+.topbar{background:var(--b-navy-2);color:#d9e2ea;font:400 .85rem/1 Inter,system-ui,sans-serif}
+.topbar .bwrap{display:flex;justify-content:space-between;align-items:center;height:38px;gap:16px}
+.topbar a{text-decoration:none;opacity:.85;color:inherit}
+.topbar a:hover{opacity:1}
+.lang a{padding:0 6px}
+.lang a.on{font-weight:600;opacity:1;border-bottom:2px solid var(--b-signal)}
+.bwrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* header */
+header.site{background:var(--b-paper);border-bottom:1px solid var(--b-line);position:sticky;top:0;z-index:60;font-family:Inter,system-ui,sans-serif;transition:box-shadow .25s}
+header.site.scrolled{box-shadow:0 8px 22px -14px rgba(15,37,56,.45)}
+header.site .bwrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{font-family:Fraunces,Georgia,serif;font-size:1.45rem;font-weight:600;color:var(--b-navy);text-decoration:none}
+.logo span{color:var(--b-signal)}
+nav.main>ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:4px}
+nav.main li{position:relative}
+nav.main>ul>li>a{display:block;padding:10px 14px;text-decoration:none;font-weight:500;font-size:16px;border-radius:8px;color:var(--b-ink)}
+nav.main>ul>li>a:hover{background:var(--b-paper-2)}
+nav.main>ul>li>a.active{color:var(--b-signal)}
+nav.main .has-sub>a::after{content:"";display:inline-block;margin-left:7px;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-3px)}
+nav.main .sub{position:absolute;top:100%;left:0;min-width:250px;background:var(--b-card);border:1px solid var(--b-line);border-radius:10px;padding:8px;list-style:none;margin:6px 0 0;box-shadow:0 12px 30px rgba(20,48,74,.12);opacity:0;visibility:hidden;transform:translateY(4px);transition:.15s}
+nav.main .has-sub:hover .sub,nav.main .has-sub:focus-within .sub{opacity:1;visibility:visible;transform:none}
+nav.main .sub a{display:block;padding:9px 12px;border-radius:6px;text-decoration:none;font-size:15px;color:var(--b-ink)}
+nav.main .sub a:hover{background:var(--b-paper-2)}
+nav.main .sub a.active{color:var(--b-signal);font-weight:600}
+nav.main a.nav-cta{margin-left:12px;padding:10px 20px;border-radius:999px;background:var(--b-signal);color:#fff;font-weight:600}
+nav.main a.nav-cta:hover{background:#ad4430}
+#menu{display:none}
+.burger{display:none;cursor:pointer;width:42px;height:42px;border-radius:8px;align-items:center;justify-content:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:22px;height:2px;background:var(--b-navy);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute}
+.burger span::before{top:-7px}.burger span::after{top:7px}
+
+/* footer columns */
+.site-foot{background:var(--b-navy-2);color:#9fb3c4;font:400 .93rem/1.6 Inter,system-ui,sans-serif;border-top:1px solid rgba(255,255,255,.08)}
+.site-foot .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding:64px 0 40px}
+.site-foot h4{color:#fff;font-size:.95rem;margin:0 0 14px;font-family:Inter,system-ui,sans-serif}
+.site-foot p{margin:0;color:#9fb3c4}
+.site-foot ul{list-style:none;margin:0;padding:0}
+.site-foot li{margin-bottom:8px}
+.site-foot a{text-decoration:none;color:inherit}
+.site-foot a:hover{color:#fff}
+.site-foot .legal{border-top:1px solid rgba(255,255,255,.08);padding:22px 0;font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:980px){.site-foot .cols{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+  .burger{display:flex}
+  nav.main{position:absolute;top:76px;left:0;right:0;background:var(--b-paper);border-bottom:1px solid var(--b-line);display:none;padding:8px 16px 18px}
+  #menu:checked~nav.main{display:block}
+  nav.main>ul{flex-direction:column;align-items:stretch}
+  nav.main .sub{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;background:none;padding:0 0 0 14px;margin:0}
+  nav.main .has-sub>a::after{display:none}
+  nav.main a.nav-cta{margin:10px 0 0;display:inline-block;align-self:flex-start}
+  .topbar .mail{display:none}
+}
+
+/* ---------- re-tone of the older subpages (style.css, dusk chart theme) ----------
+   Content sections move to warm chart paper; hero and footer CTA stay dark navy. */
+body[class]{
+  --bg:var(--b-paper); --paper:var(--b-paper-2); --card:var(--b-card);
+  --ink:var(--b-ink); --text:#33434e; --muted:#5b6977; --head:var(--b-navy);
+  --navy:var(--b-navy); --navy-deep:var(--b-navy-2);
+  --line:var(--b-line); --line-strong:#b8ad97;
+  --light:var(--b-signal);
+  --brass:var(--b-signal); --brass-light:var(--b-signal-light);
+  --teal:var(--b-sea); --teal-light:var(--b-sea-light);
+  --accent:var(--b-sea); --accent-light:var(--b-sea-light); --signal:var(--b-sea);
+  background:var(--b-paper);
+  font-family:Inter,system-ui,sans-serif;
+}
+body.page-maritime,body.page-dc{--accent:var(--b-signal);--accent-light:var(--b-signal-light)}
+body[class] .hero, body[class] footer, body[class] .role-box{
+  --head:#fff; --text:#c9d5df; --muted:#9fb3c4; --ink:#e7edf2;
+  --line:#25425e; --line-strong:#3a5d7c; --accent:var(--accent-light);
+}
+body[class] .hero{background:var(--b-navy)}
+body[class] .hero h1{font-weight:600;letter-spacing:-.01em}
+body[class] footer{background:var(--b-navy)}
+body[class] .btn{border-radius:999px;font-weight:600}
+body[class] .btn-primary{background:var(--b-signal);color:#fff}
+body[class] .btn-primary:hover{background:#ad4430;color:#fff}
+body[class] section:not(.hero) .btn-ghost{border-color:var(--b-navy);color:var(--b-navy)}
+body[class] .lh .char{fill:var(--b-signal-light)}
