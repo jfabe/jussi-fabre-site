@@ -1,0 +1,13 @@
+== ship: Suricata ==
+10/09/2025-12:08:20.500000  [1:9000001:1] LAB S2 position data from unknown source {UDP} 10.10.10.99:60004 -> 239.192.0.4:60004
+10/09/2025-12:11:41.005000  [1:9000002:1] LAB S3 Modbus write to ship machinery from unauthorised host {TCP} 10.10.30.57:51515 -> 10.10.20.10:502
+10/09/2025-12:11:42.005000  [1:9000002:1] LAB S3 Modbus write to ship machinery from unauthorised host {TCP} 10.10.30.57:51515 -> 10.10.20.10:502
+10/09/2025-12:11:43.005000  [1:9000002:1] LAB S3 Modbus write to ship machinery from unauthorised host {TCP} 10.10.30.57:51515 -> 10.10.20.10:502
+10/09/2025-12:11:44.005000  [1:9000002:1] LAB S3 Modbus write to ship machinery from unauthorised host {TCP} 10.10.30.57:51515 -> 10.10.20.10:502
+10/09/2025-12:15:20.005000  [1:9000003:1] LAB S4 Modbus Force Listen Only Mode, controller silenced {TCP} 10.10.40.5:52000 -> 10.10.20.11:502
+== ship: zones and conduits ==
+VIOLATION 10.10.30.57 (ship-crew) -> ship-machinery tcp/502, 1 connection(s)
+1 violation(s)
+== ship: position plausibility ==
+ALARM t=659s GNSS disagrees with gyro and log by 1.78 kn
+1 alarm(s)

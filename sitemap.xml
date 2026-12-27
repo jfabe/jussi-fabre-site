@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://jfabe.github.io/jussi-fabre-site/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://jfabe.github.io/jussi-fabre-site/maritime.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://jfabe.github.io/jussi-fabre-site/cyber.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://jfabe.github.io/jussi-fabre-site/ot-lab.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://jfabe.github.io/jussi-fabre-site/datacenter.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://jfabe.github.io/jussi-fabre-site/ai.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url>
+    <loc>https://jfabe.github.io/jussi-fabre-site/ai-security-audit.html</loc><lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jfabe.github.io/jussi-fabre-site/ai-security-audit.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jfabe.github.io/jussi-fabre-site/ai-security-audit-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://jfabe.github.io/jussi-fabre-site/ai-security-audit-fi.html"/>
+  </url>
+  <url>
+    <loc>https://jfabe.github.io/jussi-fabre-site/ai-security-audit-fr.html</loc><lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jfabe.github.io/jussi-fabre-site/ai-security-audit.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jfabe.github.io/jussi-fabre-site/ai-security-audit-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://jfabe.github.io/jussi-fabre-site/ai-security-audit-fi.html"/>
+  </url>
+  <url>
+    <loc>https://jfabe.github.io/jussi-fabre-site/ai-security-audit-fi.html</loc><lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jfabe.github.io/jussi-fabre-site/ai-security-audit.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jfabe.github.io/jussi-fabre-site/ai-security-audit-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://jfabe.github.io/jussi-fabre-site/ai-security-audit-fi.html"/>
+  </url>
+</urlset>

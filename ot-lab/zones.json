@@ -1,0 +1,15 @@
+{
+  "zones": {
+    "ship-navigation": "10.10.10.0/24",
+    "ship-machinery": "10.10.20.0/24",
+    "ship-crew": "10.10.30.0/24",
+    "ship-remote-access": "10.10.40.0/24",
+    "plant-supervision": "10.20.10.0/24",
+    "plant-control": "10.20.20.0/24",
+    "plant-office": "10.20.30.0/24"
+  },
+  "conduits": [
+    {"from": "ship-remote-access", "to": "ship-machinery", "proto": "tcp", "port": 502, "why": "vendor service, read only"},
+    {"from": "plant-supervision", "to": "plant-control", "proto": "tcp", "port": 502, "why": "SCADA polling and setpoints"}
+  ]
+}

@@ -1,0 +1,9 @@
+== plant: Suricata ==
+10/09/2025-12:00:00.305000  [1:9000005:1] LAB P1 Modbus device identification request {TCP} 10.20.30.44:53000 -> 10.20.20.10:502
+10/09/2025-12:00:01.305000  [1:9000005:1] LAB P1 Modbus device identification request {TCP} 10.20.30.44:53001 -> 10.20.20.11:502
+10/09/2025-12:00:04.000000  [1:9000004:1] LAB P1 Modbus sweep of plant controllers {TCP} 10.20.30.44:53004 -> 10.20.20.14:502
+10/09/2025-12:01:41.005000  [1:9000006:1] LAB P2 Modbus write to plant from unauthorised host {TCP} 10.20.30.44:53100 -> 10.20.20.11:502
+10/09/2025-12:05:00.605000  [1:9000007:1] LAB P3 speed setpoint above process limit {TCP} 10.20.10.10:41001 -> 10.20.20.10:502
+== plant: zones and conduits ==
+VIOLATION 10.20.30.44 (plant-office) -> plant-control tcp/502, 13 connection(s)
+1 violation(s)

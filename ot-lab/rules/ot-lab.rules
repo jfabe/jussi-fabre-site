@@ -1,0 +1,12 @@
+# Ship: 10.10.0.0/16   Plant: 10.20.0.0/16
+# Navigation: only the known GPS receiver may publish as GP0001
+alert udp !10.10.10.11 any -> 239.192.0.4 60004 (msg:"LAB S2 position data from unknown source"; content:"UdPbC|00|"; startswith; content:"s:GP0001"; threshold:type limit, track by_src, count 1, seconds 60; sid:9000001; rev:1;)
+# Machinery: only the monitoring system may write
+alert modbus !10.10.20.20 any -> 10.10.20.0/24 502 (msg:"LAB S3 Modbus write to ship machinery from unauthorised host"; modbus: access write; sid:9000002; rev:1;)
+alert modbus any any -> 10.10.20.0/24 502 (msg:"LAB S4 Modbus Force Listen Only Mode, controller silenced"; modbus: function 8, subfunction 4; sid:9000003; rev:1;)
+# Plant
+alert tcp !10.20.10.0/24 any -> 10.20.20.0/24 502 (msg:"LAB P1 Modbus sweep of plant controllers"; flags:S; threshold:type both, track by_src, count 5, seconds 60; sid:9000004; rev:1;)
+alert modbus any any -> 10.20.20.0/24 502 (msg:"LAB P1 Modbus device identification request"; modbus: function 43; sid:9000005; rev:1;)
+alert modbus !10.20.10.10 any -> 10.20.20.0/24 502 (msg:"LAB P2 Modbus write to plant from unauthorised host"; modbus: access write; sid:9000006; rev:1;)
+# Speed setpoint, max 1800 rpm. Suricata counts registers from 1: address 11 here is 10 on the wire
+alert modbus any any -> 10.20.20.10 502 (msg:"LAB P3 speed setpoint above process limit"; modbus: access write holding, address 11, value >1800; sid:9000007; rev:1;)

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<title>Jussi Fabre | Audit de sécurité IA des infrastructures</title>
+<meta name="description" content="Audit de sécurité des agents IA et applications LLM connectés à votre infrastructure : identités, droits, outils, flux de données et chaîne d'approvisionnement, rattachés à l'OWASP et à MITRE ATLAS.">
+<link rel="canonical" href="https://jfabe.github.io/jussi-fabre-site/ai-security-audit-fr.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jussi Fabre | Audit de sécurité IA des infrastructures">
+<meta property="og:description" content="Audit de sécurité des agents IA et applications LLM connectés à votre infrastructure : identités, droits, outils, flux de données et chaîne d'approvisionnement, rattachés à l'OWASP et à MITRE ATLAS.">
+<meta property="og:url" content="https://jfabe.github.io/jussi-fabre-site/ai-security-audit-fr.html">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" hreflang="en" href="https://jfabe.github.io/jussi-fabre-site/ai-security-audit.html">
+<link rel="alternate" hreflang="fr" href="https://jfabe.github.io/jussi-fabre-site/ai-security-audit-fr.html">
+<link rel="alternate" hreflang="fi" href="https://jfabe.github.io/jussi-fabre-site/ai-security-audit-fi.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body class="page-ai">
+
+<header class="nav" id="siteNav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+        <circle cx="13" cy="13" r="11.5" stroke="#1E5A80" stroke-width="1.4"/>
+        <path d="M13 3.5V6.5M13 19.5V22.5M3.5 13H6.5M19.5 13H22.5" stroke="#1E5A80" stroke-width="1.4"/>
+        <circle cx="13" cy="13" r="2.6" fill="#13283D"/>
+      </svg>
+      <span>Jussi Fabre</span>
+    </a>
+    <nav class="pagelinks">
+      <a href="maritime.html">Maritime</a>
+      <a href="index.html">Both</a>
+      <a href="cyber.html">Cyber</a>
+      <a href="datacenter.html">DC</a>
+      <a href="ai.html" class="active">AI</a>
+    </nav>
+    <nav class="pagelinks" aria-label="Language">
+      <a href="ai-security-audit.html" hreflang="en">EN</a>
+      <a href="ai-security-audit-fr.html" hreflang="fr" class="active">FR</a>
+      <a href="ai-security-audit-fi.html" hreflang="fi">FI</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="eyebrow">Audit de sécurité IA · Infrastructures</div>
+    <h1>Vos agents IA font désormais<br>partie de l'infrastructure</h1>
+    <div class="role">Un audit indépendant de ce que vos agents IA et applications LLM peuvent atteindre, modifier ou laisser fuiter.</div>
+    <p class="lede">Copilotes, chatbots et agents sont branchés sur la messagerie, le CRM,
+      le ticketing, les consoles cloud et les systèmes d'exploitation. Chacun apporte de
+      nouvelles identités, de nouveaux droits et de nouveaux flux de données que personne
+      n'a encore revus. L'audit montre où se trouve l'exposition et ce qu'il faut corriger
+      en premier.</p>
+    <div class="coords mono">
+      <span>OWASP Top 10 LLM 2026</span>
+      <span>OWASP Agentic Top 10</span>
+      <span>MITRE ATLAS</span>
+      <span>NIST AI RMF · ISO 42001</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:jussi.fabre@protonmail.com?subject=Audit%20de%20s%C3%A9curit%C3%A9%20IA">Prendre rendez-vous</a>
+      <a class="btn btn-ghost" href="#scope">Périmètre</a>
+      <a class="btn btn-ghost" href="#deliverables">Livrables</a>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Le risque n'est pas le modèle. C'est ce qu'on l'autorise à faire.</h2>
+    </div>
+    <div class="about-body">
+      <p>La plupart des incidents IA ne demandent pas d'attaque sophistiquée contre le
+        modèle. Un document piégé, une page web ou un e-mail suffit à détourner un agent
+        qui a trop de droits. Les dégâts passent ensuite par l'infrastructure ordinaire :
+        API, comptes de service, chemins réseau et intégrations.</p>
+      <p>C'est pourquoi cet audit part de l'infrastructure : identités, privilèges,
+        segmentation, flux de données et journalisation. C'est la même discipline que pour
+        sécuriser un réseau industriel, appliquée à un nouveau type d'utilisateur qui ne
+        dort jamais et suit les instructions qu'il lit.</p>
+    </div>
+    <div class="about-flags">
+      <span class="flag">Injection de prompt</span>
+      <span class="flag">Agentivité excessive</span>
+      <span class="flag">Fuite de données</span>
+      <span class="flag">Détournement d'outils</span>
+      <span class="flag">Chaîne d'approvisionnement IA</span>
+      <span class="flag">Shadow AI</span>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="scope">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Ce qui est audité</h2>
+    </div>
+    <div class="exp-grid cols-3 bridge-grid">
+      <div class="exp-cell">
+        <h3>Identités et privilèges</h3>
+        <ul>
+          <li class="tagline">Les comptes et jetons utilisés par chaque agent</li>
+          <li class="tagline">Ce qu'il peut lire, écrire, envoyer ou supprimer</li>
+          <li class="tagline">Où un humain valide, et où personne ne le fait</li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>Outils, flux et intégrations</h3>
+        <ul>
+          <li class="tagline">Outils, API et serveurs MCP connectés</li>
+          <li class="tagline">Chemins réseau et segmentation autour des services IA</li>
+          <li class="tagline">Exécution de code et bac à sable</li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>Données et contexte</h3>
+        <ul>
+          <li class="tagline">Données sensibles accessibles via les prompts et le RAG</li>
+          <li class="tagline">Mémoire, bases vectorielles et cloisonnement</li>
+          <li class="tagline">Ce qui sort de votre périmètre, et vers qui</li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>Chaîne d'approvisionnement</h3>
+        <ul>
+          <li class="tagline">Modèles, plugins et fournisseurs IA utilisés</li>
+          <li class="tagline">Provenance, contrats et lieu d'hébergement</li>
+          <li class="tagline">Inventaire du shadow AI</li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>Détection et réponse</h3>
+        <ul>
+          <li class="tagline">Journalisation des actions des agents, de bout en bout</li>
+          <li class="tagline">Supervision, alertes et arrêt d'urgence</li>
+          <li class="tagline">Procédure d'incident en cas de détournement</li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>Gouvernance</h3>
+        <ul>
+          <li class="tagline">Politique d'usage de l'IA et responsables des risques</li>
+          <li class="tagline">Lien avec votre SMSI, NIS2 et l'AI Act européen</li>
+          <li class="tagline">Des contrôles suivables par la direction</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <div class="lifecycle">
+      <h3 class="lc-title">Quatre étapes, un résultat clair à chacune</h3>
+      <p class="lc-lead">Adapté à vos cas d'usage réels, de la revue ciblée de deux semaines
+        au programme complet.</p>
+      <div class="phases">
+        <div class="phase">
+          <h4>Cadrer</h4>
+          <p>Inventaire des cas d'usage IA, des agents, des modèles et des systèmes qu'ils touchent.</p>
+          <span class="std">Résultat : cartographie IA</span>
+        </div>
+        <div class="phase">
+          <h4>Analyser</h4>
+          <p>Revue d'architecture et des droits, modélisation des menaces par cas d'usage prioritaire.</p>
+          <span class="std">Résultat : registre des risques</span>
+        </div>
+        <div class="phase">
+          <h4>Tester</h4>
+          <p>Tests adverses ciblés sur les agents et intégrations les plus exposés.</p>
+          <span class="std">Résultat : constats prouvés</span>
+        </div>
+        <div class="phase">
+          <h4>Restituer</h4>
+          <p>Plan d'action priorisé pour les équipes techniques, synthèse pour la direction.</p>
+          <span class="std">Résultat : feuille de route</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="deliverables">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Ce que vous recevez</h2>
+    </div>
+    <div class="exp-grid cols-3">
+      <div class="exp-cell">
+        <h3>Pour les équipes techniques</h3>
+        <ul>
+          <li><span>Constats avec preuves et criticité</span><span class="yrs">Classés</span></li>
+          <li><span>Correctifs concrets par constat</span><span class="yrs">Actionnables</span></li>
+          <li><span>Correspondance OWASP et MITRE ATLAS</span><span class="yrs">Traçable</span></li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>Pour la sécurité et les risques</h3>
+        <ul>
+          <li><span>Registre des risques IA avec responsables</span><span class="yrs">Prêt à l'emploi</span></li>
+          <li><span>Socle de contrôles pour agents et applis LLM</span><span class="yrs">Réutilisable</span></li>
+          <li><span>Lien avec SMSI, NIS2 et AI Act</span><span class="yrs">Aligné</span></li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>Pour la direction</h3>
+        <ul>
+          <li><span>Synthèse de deux pages</span><span class="yrs">Langage clair</span></li>
+          <li><span>Feuille de route à 30/60/90 jours</span><span class="yrs">Priorisée</span></li>
+          <li><span>Atelier de restitution</span><span class="yrs">Inclus</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formats">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Formats d'intervention</h2>
+    </div>
+    <div class="exp-grid cols-3">
+      <div class="exp-cell">
+        <h3>Revue flash</h3>
+        <ul>
+          <li class="tagline">Un ou deux cas d'usage prioritaires</li>
+          <li class="tagline">Revue d'architecture et des droits</li>
+          <li class="tagline">Principaux risques et gains rapides</li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>Audit complet</h3>
+        <ul>
+          <li class="tagline">Tous les cas d'usage IA du périmètre</li>
+          <li class="tagline">Modélisation des menaces et tests adverses</li>
+          <li class="tagline">Rapport complet et feuille de route</li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>Contre-audit et suivi</h3>
+        <ul>
+          <li class="tagline">Vérification après correction</li>
+          <li class="tagline">Revue des nouveaux agents avant mise en production</li>
+          <li class="tagline">Conseil continu à la demande</li>
+        </ul>
+      </div>
+    </div>
+    <div class="about-body" style="margin-top:32px">
+      <p>En français, en anglais ou en finnois, à distance ou sur site dans l'UE. Le
+        périmètre et le prix sont fixés après un court appel de cadrage. La méthodologie
+        et les cas de test sont partagés avec les clients sous NDA.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="who">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Pourquoi un architecte infrastructure pour la sécurité de l'IA</h2>
+    </div>
+    <div class="about-body">
+      <p>Plus de 25 ans dans les réseaux, l'IT et la sécurité : réseaux opérateurs, plateformes
+        cloud et environnements OT, notamment chez Verizon/UUNET, Nokia Siemens Networks, Telenor,
+        CGI et Tietoevry. Un agent IA est un nouvel utilisateur sur ces mêmes réseaux : les
+        questions sont les identités, les privilèges, la segmentation et les preuves, c'est
+        mon métier. Je conçois et teste aussi mes propres agents IA, voir
+        <a class="section-link" href="ai.html">Conduit et Fathom</a>.</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Découvrez ce que vos agents IA peuvent vraiment atteindre.</h2>
+    <p>Un appel de cadrage de 30 minutes suffit pour définir les cas d'usage concernés et
+      le format adapté à votre organisation.</p>
+    <div class="contact-row">
+      <a class="btn btn-primary" href="mailto:jussi.fabre@protonmail.com?subject=Audit%20de%20s%C3%A9curit%C3%A9%20IA">jussi.fabre@protonmail.com</a>
+      <a class="btn btn-ghost" href="https://fi.linkedin.com/in/jussi-fabre" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="foot-bottom">
+      <span>JUSSI FABRE · FINLANDE</span>
+      <span>SÉCURITÉ IA · OWASP · MITRE ATLAS</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="motion.js"></script>
+</body>
+</html>

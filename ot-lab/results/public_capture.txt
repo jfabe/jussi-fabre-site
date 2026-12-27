@@ -1,0 +1,14 @@
+== Suricata, stream depth 1mb ==
+      2 LAB device identification 10.0.0.57 -> 10.0.0.8:502
+      3 LAB force listen only 10.0.0.57 -> 10.0.0.3:502
+      3 LAB write 10.0.0.9 -> 10.0.0.3:502
+     35 LAB write 10.1.1.234 -> 10.10.5.85:502
+== Suricata, stream depth 0 ==
+      2 LAB device identification 10.0.0.57 -> 10.0.0.8:502
+      3 LAB force listen only 10.0.0.57 -> 10.0.0.3:502
+      3 LAB write 10.0.0.9 -> 10.0.0.3:502
+    116 LAB write 10.1.1.234 -> 10.10.5.85:502
+== tshark: write requests (FC 5, 6, 15, 16, 22, 23) ==
+      3 10.0.0.9	10.0.0.3
+    116 10.1.1.234	10.10.5.85
+      6 192.168.66.235	166.161.16.230

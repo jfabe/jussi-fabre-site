@@ -1,0 +1,4 @@
+# Site-independent Modbus rules, used on the public capture
+alert modbus any any -> any 502 (msg:"LAB write"; modbus: access write; sid:9000011; rev:1;)
+alert modbus any any -> any 502 (msg:"LAB force listen only"; modbus: function 8, subfunction 4; sid:9000012; rev:1;)
+alert modbus any any -> any 502 (msg:"LAB device identification"; modbus: function 43; sid:9000013; rev:1;)

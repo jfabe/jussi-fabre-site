@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<title>Jussi Fabre | AI Security Audit for Infrastructure</title>
+<meta name="description" content="Security audit of AI agents and LLM applications connected to your infrastructure: identities, permissions, tools, data flows and supply chain, mapped to OWASP and MITRE ATLAS.">
+<link rel="canonical" href="https://jfabe.github.io/jussi-fabre-site/ai-security-audit.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jussi Fabre | AI Security Audit for Infrastructure">
+<meta property="og:description" content="Security audit of AI agents and LLM applications connected to your infrastructure: identities, permissions, tools, data flows and supply chain, mapped to OWASP and MITRE ATLAS.">
+<meta property="og:url" content="https://jfabe.github.io/jussi-fabre-site/ai-security-audit.html">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" hreflang="en" href="https://jfabe.github.io/jussi-fabre-site/ai-security-audit.html">
+<link rel="alternate" hreflang="fr" href="https://jfabe.github.io/jussi-fabre-site/ai-security-audit-fr.html">
+<link rel="alternate" hreflang="fi" href="https://jfabe.github.io/jussi-fabre-site/ai-security-audit-fi.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body class="page-ai">
+
+<header class="nav" id="siteNav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+        <circle cx="13" cy="13" r="11.5" stroke="#1E5A80" stroke-width="1.4"/>
+        <path d="M13 3.5V6.5M13 19.5V22.5M3.5 13H6.5M19.5 13H22.5" stroke="#1E5A80" stroke-width="1.4"/>
+        <circle cx="13" cy="13" r="2.6" fill="#13283D"/>
+      </svg>
+      <span>Jussi Fabre</span>
+    </a>
+    <nav class="pagelinks">
+      <a href="maritime.html">Maritime</a>
+      <a href="index.html">Both</a>
+      <a href="cyber.html">Cyber</a>
+      <a href="datacenter.html">DC</a>
+      <a href="ai.html" class="active">AI</a>
+    </nav>
+    <nav class="pagelinks" aria-label="Language">
+      <a href="ai-security-audit.html" hreflang="en" class="active">EN</a>
+      <a href="ai-security-audit-fr.html" hreflang="fr">FR</a>
+      <a href="ai-security-audit-fi.html" hreflang="fi">FI</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="eyebrow">AI Security Audit · Infrastructure</div>
+    <h1>Your AI agents are now<br>part of the infrastructure</h1>
+    <div class="role">An independent audit of what your AI agents and LLM applications can reach, change and leak.</div>
+    <p class="lede">Copilots, chatbots and agents are being connected to mailboxes, CRMs,
+      ticketing, cloud consoles and operational systems. Each one brings new identities,
+      new permissions and new data flows that nobody has reviewed yet. The audit shows
+      where the exposure is, and what to fix first.</p>
+    <div class="coords mono">
+      <span>OWASP Top 10 LLM 2026</span>
+      <span>OWASP Agentic Top 10</span>
+      <span>MITRE ATLAS</span>
+      <span>NIST AI RMF · ISO 42001</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:jussi.fabre@protonmail.com?subject=AI%20security%20audit">Book a scoping call</a>
+      <a class="btn btn-ghost" href="#scope">What is audited</a>
+      <a class="btn btn-ghost" href="#deliverables">Deliverables</a>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>The risk is not the model. It is what the model is allowed to do.</h2>
+    </div>
+    <div class="about-body">
+      <p>Most AI incidents do not need a sophisticated attack on the model. A poisoned
+        document, a web page or an email is enough to redirect an agent that holds too
+        many rights. The damage then travels through ordinary infrastructure: APIs,
+        service accounts, network paths and integrations.</p>
+      <p>That is why this audit starts from the infrastructure side: identities,
+        privileges, segmentation, data flows and logging. It is the same discipline as
+        securing an industrial network, applied to a new kind of user that never sleeps
+        and follows instructions it reads.</p>
+    </div>
+    <div class="about-flags">
+      <span class="flag">Prompt injection</span>
+      <span class="flag">Excessive agency</span>
+      <span class="flag">Data leakage</span>
+      <span class="flag">Tool misuse</span>
+      <span class="flag">AI supply chain</span>
+      <span class="flag">Shadow AI</span>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="scope">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What is audited</h2>
+    </div>
+    <div class="exp-grid cols-3 bridge-grid">
+      <div class="exp-cell">
+        <h3>Identities &amp; privileges</h3>
+        <ul>
+          <li class="tagline">Which accounts and tokens each agent uses</li>
+          <li class="tagline">What it can read, write, send or delete</li>
+          <li class="tagline">Where a human approves, and where nobody does</li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>Tools, flows &amp; integrations</h3>
+        <ul>
+          <li class="tagline">Connected tools, APIs and MCP servers</li>
+          <li class="tagline">Network paths and segmentation around AI services</li>
+          <li class="tagline">Code execution and sandboxing</li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>Data &amp; context</h3>
+        <ul>
+          <li class="tagline">Sensitive data reachable through prompts and RAG</li>
+          <li class="tagline">Memory, vector stores and tenant separation</li>
+          <li class="tagline">What leaves your perimeter, and to whom</li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>Supply chain</h3>
+        <ul>
+          <li class="tagline">Models, plugins and AI vendors in use</li>
+          <li class="tagline">Provenance, contracts and hosting location</li>
+          <li class="tagline">Shadow AI inventory</li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>Detection &amp; response</h3>
+        <ul>
+          <li class="tagline">Logging of agent actions, end to end</li>
+          <li class="tagline">Monitoring, alerting and a kill switch</li>
+          <li class="tagline">Incident playbook for AI misuse</li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>Governance</h3>
+        <ul>
+          <li class="tagline">AI use policy and risk ownership</li>
+          <li class="tagline">Fit with your ISMS, NIS2 and the EU AI Act</li>
+          <li class="tagline">Controls a board can follow</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <div class="lifecycle">
+      <h3 class="lc-title">Four steps, a clear result at each one</h3>
+      <p class="lc-lead">Scoped to your real use cases, from a focused two-week review to a
+        full programme.</p>
+      <div class="phases">
+        <div class="phase">
+          <h4>Scope</h4>
+          <p>Inventory of AI use cases, agents, models and the systems they touch.</p>
+          <span class="std">Output: AI asset map</span>
+        </div>
+        <div class="phase">
+          <h4>Assess</h4>
+          <p>Architecture and permission review, threat model for each priority use case.</p>
+          <span class="std">Output: risk register</span>
+        </div>
+        <div class="phase">
+          <h4>Test</h4>
+          <p>Targeted adversarial testing of the most exposed agents and integrations.</p>
+          <span class="std">Output: proven findings</span>
+        </div>
+        <div class="phase">
+          <h4>Report</h4>
+          <p>Prioritised action plan for engineering, and a summary for management.</p>
+          <span class="std">Output: roadmap</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="deliverables">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What you receive</h2>
+    </div>
+    <div class="exp-grid cols-3">
+      <div class="exp-cell">
+        <h3>For engineering</h3>
+        <ul>
+          <li><span>Findings with evidence and severity</span><span class="yrs">Ranked</span></li>
+          <li><span>Concrete fixes per finding</span><span class="yrs">Actionable</span></li>
+          <li><span>Mapping to OWASP and MITRE ATLAS</span><span class="yrs">Traceable</span></li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>For security &amp; risk</h3>
+        <ul>
+          <li><span>AI risk register with owners</span><span class="yrs">Ready to use</span></li>
+          <li><span>Control set for agents and LLM apps</span><span class="yrs">Reusable</span></li>
+          <li><span>Link to ISMS, NIS2 and AI Act</span><span class="yrs">Aligned</span></li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>For management</h3>
+        <ul>
+          <li><span>Two-page executive summary</span><span class="yrs">Plain language</span></li>
+          <li><span>30/60/90-day roadmap</span><span class="yrs">Prioritised</span></li>
+          <li><span>Debrief workshop</span><span class="yrs">Included</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formats">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Engagement formats</h2>
+    </div>
+    <div class="exp-grid cols-3">
+      <div class="exp-cell">
+        <h3>Flash review</h3>
+        <ul>
+          <li class="tagline">One or two priority use cases</li>
+          <li class="tagline">Architecture and permission review</li>
+          <li class="tagline">Top risks and quick wins</li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>Full audit</h3>
+        <ul>
+          <li class="tagline">All AI use cases in scope</li>
+          <li class="tagline">Threat modelling and adversarial testing</li>
+          <li class="tagline">Complete report and roadmap</li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>Retest &amp; follow-up</h3>
+        <ul>
+          <li class="tagline">Verification after remediation</li>
+          <li class="tagline">Review of new agents before go-live</li>
+          <li class="tagline">Ongoing advisory on request</li>
+        </ul>
+      </div>
+    </div>
+    <div class="about-body" style="margin-top:32px">
+      <p>Delivered in English, French or Finnish, remotely or on site in the EU.
+        Scope and price are fixed after a short scoping call. Methodology and test
+        cases are shared with clients under NDA.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="who">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Why an infrastructure architect for AI security</h2>
+    </div>
+    <div class="about-body">
+      <p>25+ years in networks, IT and security: carrier networks, cloud platforms and
+        OT environments at Verizon/UUNET, Nokia Siemens Networks, Telenor, CGI and
+        Tietoevry. AI agents are a new kind of user on those same networks: the questions
+        are identities, privileges, segmentation and evidence, which is where I work.
+        I also build and test AI agents myself, see <a class="section-link" href="ai.html">Conduit and Fathom</a>.</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Find out what your AI agents can really reach.</h2>
+    <p>A 30-minute scoping call is enough to define the use cases in scope and the
+      right format for your organisation.</p>
+    <div class="contact-row">
+      <a class="btn btn-primary" href="mailto:jussi.fabre@protonmail.com?subject=AI%20security%20audit">jussi.fabre@protonmail.com</a>
+      <a class="btn btn-ghost" href="https://fi.linkedin.com/in/jussi-fabre" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="foot-bottom">
+      <span>JUSSI FABRE · FINLAND</span>
+      <span>AI SECURITY · OWASP · MITRE ATLAS</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="motion.js"></script>
+</body>
+</html>

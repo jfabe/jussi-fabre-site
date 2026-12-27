@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<title>Jussi Fabre | Tekoälyn tietoturva-auditointi infrastruktuurille</title>
+<meta name="description" content="Infrastruktuuriin kytkettyjen tekoälyagenttien ja LLM-sovellusten tietoturva-auditointi: identiteetit, oikeudet, työkalut, tietovirrat ja toimitusketju, OWASP- ja MITRE ATLAS -viitekehysten mukaan.">
+<link rel="canonical" href="https://jfabe.github.io/jussi-fabre-site/ai-security-audit-fi.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jussi Fabre | Tekoälyn tietoturva-auditointi infrastruktuurille">
+<meta property="og:description" content="Infrastruktuuriin kytkettyjen tekoälyagenttien ja LLM-sovellusten tietoturva-auditointi: identiteetit, oikeudet, työkalut, tietovirrat ja toimitusketju, OWASP- ja MITRE ATLAS -viitekehysten mukaan.">
+<meta property="og:url" content="https://jfabe.github.io/jussi-fabre-site/ai-security-audit-fi.html">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" hreflang="en" href="https://jfabe.github.io/jussi-fabre-site/ai-security-audit.html">
+<link rel="alternate" hreflang="fr" href="https://jfabe.github.io/jussi-fabre-site/ai-security-audit-fr.html">
+<link rel="alternate" hreflang="fi" href="https://jfabe.github.io/jussi-fabre-site/ai-security-audit-fi.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body class="page-ai">
+
+<header class="nav" id="siteNav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+        <circle cx="13" cy="13" r="11.5" stroke="#1E5A80" stroke-width="1.4"/>
+        <path d="M13 3.5V6.5M13 19.5V22.5M3.5 13H6.5M19.5 13H22.5" stroke="#1E5A80" stroke-width="1.4"/>
+        <circle cx="13" cy="13" r="2.6" fill="#13283D"/>
+      </svg>
+      <span>Jussi Fabre</span>
+    </a>
+    <nav class="pagelinks">
+      <a href="maritime.html">Maritime</a>
+      <a href="index.html">Both</a>
+      <a href="cyber.html">Cyber</a>
+      <a href="datacenter.html">DC</a>
+      <a href="ai.html" class="active">AI</a>
+    </nav>
+    <nav class="pagelinks" aria-label="Language">
+      <a href="ai-security-audit.html" hreflang="en">EN</a>
+      <a href="ai-security-audit-fr.html" hreflang="fr">FR</a>
+      <a href="ai-security-audit-fi.html" hreflang="fi" class="active">FI</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="eyebrow">Tekoälyn tietoturva-auditointi · Infrastruktuuri</div>
+    <h1>Tekoälyagenttinne ovat nyt<br>osa infrastruktuuria</h1>
+    <div class="role">Riippumaton arvio siitä, mihin tekoälyagenttinne ja LLM-sovelluksenne pääsevät käsiksi, mitä ne voivat muuttaa ja mitä niistä voi vuotaa.</div>
+    <p class="lede">Copilotit, chatbotit ja agentit kytketään sähköpostiin, CRM:ään,
+      tikettijärjestelmiin, pilvikonsoleihin ja operatiivisiin järjestelmiin. Jokainen
+      niistä tuo uusia identiteettejä, uusia oikeuksia ja uusia tietovirtoja, joita kukaan
+      ei ole vielä tarkastanut. Auditointi näyttää, missä riski on ja mitä korjata ensin.</p>
+    <div class="coords mono">
+      <span>OWASP Top 10 LLM 2026</span>
+      <span>OWASP Agentic Top 10</span>
+      <span>MITRE ATLAS</span>
+      <span>NIST AI RMF · ISO 42001</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:jussi.fabre@protonmail.com?subject=Teko%C3%A4lyn%20tietoturva-auditointi">Varaa rajauspuhelu</a>
+      <a class="btn btn-ghost" href="#scope">Mitä auditoidaan</a>
+      <a class="btn btn-ghost" href="#deliverables">Tulokset</a>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Riski ei ole malli. Riski on se, mitä mallin annetaan tehdä.</h2>
+    </div>
+    <div class="about-body">
+      <p>Useimmat tekoälyyn liittyvät poikkeamat eivät vaadi kehittynyttä hyökkäystä
+        mallia vastaan. Myrkytetty dokumentti, verkkosivu tai sähköposti riittää
+        ohjaamaan agentin, jolla on liikaa oikeuksia. Vahinko etenee sen jälkeen tavallisen
+        infrastruktuurin kautta: rajapintojen, palvelutilien, verkkoyhteyksien ja
+        integraatioiden.</p>
+      <p>Siksi auditointi lähtee infrastruktuurista: identiteeteistä, oikeuksista,
+        segmentoinnista, tietovirroista ja lokituksesta. Se on samaa työtä kuin
+        teollisuusverkon suojaaminen, mutta uudenlaiselle käyttäjälle, joka ei koskaan nuku
+        ja noudattaa lukemiaan ohjeita.</p>
+    </div>
+    <div class="about-flags">
+      <span class="flag">Kehotteen injektio</span>
+      <span class="flag">Liialliset valtuudet</span>
+      <span class="flag">Tietovuodot</span>
+      <span class="flag">Työkalujen väärinkäyttö</span>
+      <span class="flag">Tekoälyn toimitusketju</span>
+      <span class="flag">Varjo-tekoäly</span>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="scope">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Mitä auditoidaan</h2>
+    </div>
+    <div class="exp-grid cols-3 bridge-grid">
+      <div class="exp-cell">
+        <h3>Identiteetit ja oikeudet</h3>
+        <ul>
+          <li class="tagline">Mitä tilejä ja tunnisteita kukin agentti käyttää</li>
+          <li class="tagline">Mitä se voi lukea, kirjoittaa, lähettää tai poistaa</li>
+          <li class="tagline">Missä ihminen hyväksyy, ja missä ei kukaan</li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>Työkalut, tietovirrat ja integraatiot</h3>
+        <ul>
+          <li class="tagline">Kytketyt työkalut, rajapinnat ja MCP-palvelimet</li>
+          <li class="tagline">Verkkoyhteydet ja segmentointi tekoälypalvelujen ympärillä</li>
+          <li class="tagline">Koodin suoritus ja eristys</li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>Data ja konteksti</h3>
+        <ul>
+          <li class="tagline">Arkaluonteinen tieto, joka on saatavilla kehotteiden ja RAG:n kautta</li>
+          <li class="tagline">Muisti, vektorikannat ja asiakkaiden erottelu</li>
+          <li class="tagline">Mikä tieto lähtee ympäristöstänne, ja kenelle</li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>Toimitusketju</h3>
+        <ul>
+          <li class="tagline">Käytössä olevat mallit, liitännäiset ja toimittajat</li>
+          <li class="tagline">Alkuperä, sopimukset ja hostauksen sijainti</li>
+          <li class="tagline">Varjo-tekoälyn kartoitus</li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>Havainnointi ja reagointi</h3>
+        <ul>
+          <li class="tagline">Agenttien toimien lokitus alusta loppuun</li>
+          <li class="tagline">Valvonta, hälytykset ja hätäpysäytys</li>
+          <li class="tagline">Toimintaohje tekoälyn väärinkäyttötilanteisiin</li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>Hallinta</h3>
+        <ul>
+          <li class="tagline">Tekoälyn käyttöpolitiikka ja riskien omistajat</li>
+          <li class="tagline">Kytkös tietoturvan hallintajärjestelmään, NIS2:een ja EU:n tekoälysäädökseen</li>
+          <li class="tagline">Kontrollit, joita johto pystyy seuraamaan</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <div class="lifecycle">
+      <h3 class="lc-title">Neljä vaihetta, selkeä tulos jokaisesta</h3>
+      <p class="lc-lead">Rajataan todellisiin käyttötapauksiinne, kahden viikon
+        kohdennetusta katselmoinnista kokonaiseen ohjelmaan.</p>
+      <div class="phases">
+        <div class="phase">
+          <h4>Rajaus</h4>
+          <p>Tekoälyn käyttötapausten, agenttien, mallien ja niiden koskettamien järjestelmien kartoitus.</p>
+          <span class="std">Tulos: tekoälykartta</span>
+        </div>
+        <div class="phase">
+          <h4>Arviointi</h4>
+          <p>Arkkitehtuurin ja oikeuksien katselmointi, uhkamallinnus tärkeimmille käyttötapauksille.</p>
+          <span class="std">Tulos: riskirekisteri</span>
+        </div>
+        <div class="phase">
+          <h4>Testaus</h4>
+          <p>Kohdennettu hyökkäystestaus alttiimmille agenteille ja integraatioille.</p>
+          <span class="std">Tulos: todennetut havainnot</span>
+        </div>
+        <div class="phase">
+          <h4>Raportointi</h4>
+          <p>Priorisoitu toimenpidesuunnitelma tekniikalle ja tiivistelmä johdolle.</p>
+          <span class="std">Tulos: tiekartta</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="deliverables">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Mitä saatte</h2>
+    </div>
+    <div class="exp-grid cols-3">
+      <div class="exp-cell">
+        <h3>Tekniikalle</h3>
+        <ul>
+          <li><span>Havainnot näyttöineen ja vakavuusluokkineen</span><span class="yrs">Priorisoitu</span></li>
+          <li><span>Konkreettiset korjaukset havainnoittain</span><span class="yrs">Toteutettava</span></li>
+          <li><span>Vastaavuus OWASP- ja MITRE ATLAS -kehyksiin</span><span class="yrs">Jäljitettävä</span></li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>Tietoturvalle ja riskienhallinnalle</h3>
+        <ul>
+          <li><span>Tekoälyn riskirekisteri omistajineen</span><span class="yrs">Käyttövalmis</span></li>
+          <li><span>Kontrollit agenteille ja LLM-sovelluksille</span><span class="yrs">Uudelleenkäytettävä</span></li>
+          <li><span>Kytkös ISMS:ään, NIS2:een ja tekoälysäädökseen</span><span class="yrs">Yhdenmukainen</span></li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>Johdolle</h3>
+        <ul>
+          <li><span>Kahden sivun tiivistelmä</span><span class="yrs">Selkokielinen</span></li>
+          <li><span>30/60/90 päivän tiekartta</span><span class="yrs">Priorisoitu</span></li>
+          <li><span>Purkutyöpaja</span><span class="yrs">Sisältyy</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formats">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Toimeksiantomallit</h2>
+    </div>
+    <div class="exp-grid cols-3">
+      <div class="exp-cell">
+        <h3>Pikakatselmointi</h3>
+        <ul>
+          <li class="tagline">Yksi tai kaksi tärkeintä käyttötapausta</li>
+          <li class="tagline">Arkkitehtuurin ja oikeuksien katselmointi</li>
+          <li class="tagline">Suurimmat riskit ja nopeat korjaukset</li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>Täysi auditointi</h3>
+        <ul>
+          <li class="tagline">Kaikki rajauksen tekoälyn käyttötapaukset</li>
+          <li class="tagline">Uhkamallinnus ja hyökkäystestaus</li>
+          <li class="tagline">Kattava raportti ja tiekartta</li>
+        </ul>
+      </div>
+      <div class="exp-cell">
+        <h3>Uusintatestaus ja jatkotuki</h3>
+        <ul>
+          <li class="tagline">Tarkistus korjausten jälkeen</li>
+          <li class="tagline">Uusien agenttien katselmointi ennen tuotantoa</li>
+          <li class="tagline">Jatkuva neuvonta tarvittaessa</li>
+        </ul>
+      </div>
+    </div>
+    <div class="about-body" style="margin-top:32px">
+      <p>Suomeksi, ranskaksi tai englanniksi, etänä tai paikan päällä EU:n alueella.
+        Rajaus ja hinta sovitaan lyhyen rajauspuhelun jälkeen. Menetelmä ja testitapaukset
+        jaetaan asiakkaille salassapitosopimuksen alaisina.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="who">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Miksi infrastruktuuriarkkitehti tekoälyn tietoturvaan</h2>
+    </div>
+    <div class="about-body">
+      <p>Yli 25 vuotta verkkojen, IT:n ja tietoturvan parissa: operaattoriverkkoja,
+        pilvialustoja ja OT-ympäristöjä muun muassa Verizon/UUNETilla, Nokia Siemens
+        Networksilla, Telenorilla, CGI:llä ja Tietoevryllä. Tekoälyagentti on uusi käyttäjä samoissa
+        verkoissa: kysymykset koskevat identiteettejä, oikeuksia, segmentointia ja näyttöä,
+        ja juuri sitä työtä teen. Rakennan ja testaan myös omia tekoälyagenttejani, ks.
+        <a class="section-link" href="ai.html">Conduit ja Fathom</a>.</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Selvitä, mihin tekoälyagenttinne todella pääsevät.</h2>
+    <p>30 minuutin rajauspuhelussa sovitaan auditoitavat käyttötapaukset ja
+      organisaatiollenne sopiva malli.</p>
+    <div class="contact-row">
+      <a class="btn btn-primary" href="mailto:jussi.fabre@protonmail.com?subject=Teko%C3%A4lyn%20tietoturva-auditointi">jussi.fabre@protonmail.com</a>
+      <a class="btn btn-ghost" href="https://fi.linkedin.com/in/jussi-fabre" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="foot-bottom">
+      <span>JUSSI FABRE · SUOMI</span>
+      <span>TEKOÄLYN TIETOTURVA · OWASP · MITRE ATLAS</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="motion.js"></script>
+</body>
+</html>
